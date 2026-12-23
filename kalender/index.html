@@ -137,9 +137,9 @@ const VT={Raha:['💰','#f7edcc'],Kogukond:['👥','#dde9f8'],Viipekeel:['👐',
 const EMB=!/(claude|anthropic)/.test(location.hostname);
 function player(v){let m;const u=v.embed||v.url||'';
  if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/))return{src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1',img:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'};
- if(/^https:\/\/videoteek\.ead\.ee\/embed\/[\w-]+$/.test(u))return{src:u,img:/^https:\/\/[^'"()\s]+$/.test(v.img||'')?v.img:''};return null}
+ if(/^https:\/\/videoteek\.ead\.ee\/embed\/[\w-]+$/.test(u))return{src:u,img:v.img||''};return null}
 const vcard=(v,i)=>{const p=EMB&&player(v),t=VT[v.topic]||['🎬','#e4e8ed'],s=(v.len?'▶ '+esc(v.len)+' · ':'')+esc(nm(v.org));
- const ig=/instagram\.com/.test(v.url||''),inn=`<span class="th">${p&&p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<em class="em">${t[0]}</em>${ig?'<small>Avaneb Instagramis</small>':'<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></i>'}</span><span><b>${esc(v.title)}</b><small>${s}</small></span>`;
+ const im0=(p&&p.img)||v.img||'',im=/^(https:\/\/|img\/)/.test(im0)?im0:'',ig=/instagram\.com/.test(v.url||''),inn=`<span class="th">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}<em class="em">${t[0]}</em>${ig?'<small>Avaneb Instagramis</small>':'<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></i>'}</span><span><b>${esc(v.title)}</b><small>${s}</small></span>`;
  return p?`<button class="vc" style="--p:${t[1]}" data-v="${i}">${inn}</button>`:EMB&&safe(v.url)?`<a class="vc" style="--p:${t[1]}" target="_blank" rel="noopener" href="${safe(v.url)}">${inn}</a>`:tile(v.url,t,v.title,s)};
 function play(v){const p=player(v);if(!p)return;$('dt').textContent=v.title;$('da').href=/^https?:/.test(v.url)?v.url:'#';const f=document.createElement('iframe');f.src=p.src;f.title=v.title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('df').replaceChildren(f);$('dlg').showModal()}
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').addEventListener('close',()=>{if(!$('dlg').open)$('df').replaceChildren()});
