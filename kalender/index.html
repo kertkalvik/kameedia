@@ -57,9 +57,11 @@ select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(-
 .more{padding:0 14px 14px 84px;display:grid;gap:8px}.more p{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media(max-width:480px){.more{padding-left:14px}.ev summary{gap:12px}}
 .rem{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.rem input{width:24px;height:24px;margin:0;accent-color:var(--acc);flex:none}.rem:has(input:checked){background:#e8eff7;border-color:var(--acc)}.more .rt{display:block;color:var(--soft)}
+.ai{display:flex;gap:10px;align-items:flex-start;background:#fdf3cf;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 .empty{background:var(--card);border-radius:14px;padding:24px;text-align:center}.empty .em{font-size:44px;display:block;margin-bottom:8px}
 </style>
 <div class="w"><div class="slide" id="cats" role="group" aria-label="Kategooriad"></div>
+<p class="ai"><i class="em">🤖</i><span>Info on kogunud AI. AI võib teha vigu. <b style="font-weight:600">Kontrolli kuupäev ja kellaaeg alati korraldaja lehelt.</b></span></p>
 <div class="lay" id="lay"><div>
 <div class="hd"><h2 id="ttl">Tulevad üritused</h2><select id="city" aria-label="Linn"></select></div>
 <div id="list" aria-live="polite"><p class="empty">Laen üritusi …</p></div>
@@ -84,7 +86,7 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <section id="p-uhingud" hidden><div class="w pg"><h2>Ühingud</h2><p>Siit tuleb kalendri info.</p><div id="orgs"></div></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><header><b id="dt"></b><button class="btn" id="dx">Sulge</button></header><div id="df"></div><p><a id="da" target="_blank" rel="noopener">Ava algne leht</a></p></dialog>
-<footer class="w" style="color:var(--soft);padding-block:16px;border-top:1px solid var(--line)"><p id="chk"></p></footer>
+<footer class="w" style="color:var(--soft);padding-block:16px;border-top:1px solid var(--line)"><p>Kogu info sellel lehel on kogunud AI (tehisaru). AI võib teha vigu. Enne minekut kontrolli kuupäev, kellaaeg ja koht korraldaja lehelt.</p><p id="chk" style="margin-top:6px"></p></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^https?:\/\//.test(u||'')?esc(u):'';
