@@ -49,10 +49,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
 .mh{font-size:16px;font-weight:600;color:var(--soft);margin:14px 0 8px}.mh:first-child{margin-top:6px}
 .ev{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-.ev summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px minmax(0,1fr) 40px;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px}.ev summary::-webkit-details-marker{display:none}
+.ev summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px}.ev summary::-webkit-details-marker{display:none}
 .dt{background:var(--p);border-radius:10px;height:64px;display:grid;align-content:center;text-align:center;font-size:15px;line-height:1.25}.dt b{font-size:22px;font-weight:600}
 .ev h3{font-size:17px;line-height:1.35;font-weight:600}.sub{color:var(--soft)}.soon{color:var(--acc);font-weight:600}
 .pic{font-size:36px;text-align:center}
+.lg{display:block;width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff}.oh{display:flex;align-items:center;gap:12px}
 .more{padding:0 14px 14px 84px;display:grid;gap:8px}.more p{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media(max-width:480px){.more{padding-left:14px}.ev summary{gap:12px}}
 .rem{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.rem input{width:24px;height:24px;margin:0;accent-color:var(--acc);flex:none}.rem:has(input:checked){background:#e8eff7;border-color:var(--acc)}.more .rt{display:block;color:var(--soft)}
@@ -93,6 +94,7 @@ const cat=k=>C[k]||C.uhing,pic=e=>(P.find(p=>p[0].test(e.title))||[0,cat(e.cat)[
 const M=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'],MS=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'],
 W=['pühapäev','esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev'],LG={evk:'Viipekeeles',tolk:'Tõlk kohal',rv:'Rahvusvaheline viipekeel'},
 X={EKI:'Eesti Keele Instituut',EDCY:'Euroopa kurtide kristlikud noored','EKNK Toompea':'Toompea kogudus','EKNK Tartu':'Tartu Maranata kogudus'};
+const SITE=!/(claude|anthropic)/.test(location.hostname);
 let DT={},A=[];const now=new Date(),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=iso(now),
 nm=o=>X[o]||(DT.orgs||[]).find(x=>x.abbr===o)?.name||o,D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),cap=s=>s[0].toUpperCase()+s.slice(1);
 const RK='viipe-meelde';let RM=new Set();try{RM=new Set(JSON.parse(localStorage.getItem(RK)||'[]'))}catch{}
@@ -104,14 +106,17 @@ function build(d){DT=d;A=(d.events||[]).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.dat
 const loc=e=>[e.place,e.city!=='Välismaa'&&e.city!=='Veebis'?e.city:''].filter(Boolean).join(', '),town=e=>e.city==='Välismaa'?(e.place||'').split(', ').pop():e.city;
 const gcal=e=>{const z=s=>s.replaceAll('-','');let q=z(e.date);if(e.time){let te=e.timeEnd||pad(Math.min(23,+e.time.slice(0,2)+1))+e.time.slice(2);q+='T'+e.time.replace(':','')+'00/'+z(end(e))+'T'+te.replace(':','')+'00'}else q+='/'+z(iso(add(D(end(e)),1)));
  return'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Europe/Tallinn&text='+encodeURIComponent(e.title)+'&dates='+q+'&location='+encodeURIComponent(loc(e))+'&details='+encodeURIComponent(e.url||'')};
+// Korraldaja logo tuleb tema enda lehelt; kui seda ei saa näidata, jääb pilt
+const lgo=o=>{const x=(DT.orgs||[]).find(x=>x.abbr===o||x.name===o);return SITE&&x&&/^https:/.test(x.logo||'')?`<img class="lg" loading="lazy" src="${esc(x.logo)}" alt="${esc(x.name)}">`:''},
+pict=e=>lgo(e.org)?`<span data-em="${pic(e)}">${lgo(e.org)}</span>`:`<i class="em pic">${pic(e)}</i>`;
+document.addEventListener('error',e=>{const t=e.target;if(!t.matches?.('img.lg'))return;const p=t.parentElement;if(p.dataset.em){const i=document.createElement('i');i.className='em pic';i.textContent=p.dataset.em;p.replaceWith(i)}else t.remove()},true);
 const full=s=>{const d=D(s);return cap(W[d.getDay()])+', '+d.getDate()+'. '+M[d.getMonth()]};
 const row=(i,t)=>t?`<p><i class="em">${i}</i><span>${t}</span></p>`:'';
 function card(e){const d=D(e.date),n=Math.round((d-D(today))/864e5),x=e.status==='tühistatud',o=over(e),
  soon=x?'Ei toimu':o?'':n<0?'Käib praegu':n===0?'Täna':n===1?'Homme':n<=7?n+' päeva pärast':'',l=loc(e);
- return`<details class="ev" style="--p:${cat(e.cat)[1]}"><summary><span class="dt"><b>${d.getDate()}</b>${e.end?'–'+D(e.end).getDate()+'.'+pad(D(e.end).getMonth()+1):W[d.getDay()][0].toUpperCase()}</span><span><h3>${esc(e.title)}</h3><span class="sub">${[e.time,town(e)].filter(Boolean).map(esc).join(' · ')}</span>${RM.has(e.id)&&!o?' <i class="em" role="img" aria-label="Meeldetuletus">🔔</i>':''}${soon?` <span class="soon">${e.time||town(e)?'· ':''}${soon}</span>`:''}</span><i class="em pic">${pic(e)}</i></summary>
+ return`<details class="ev" style="--p:${cat(e.cat)[1]}"><summary><span class="dt"><b>${d.getDate()}</b>${e.end?'–'+D(e.end).getDate()+'.'+pad(D(e.end).getMonth()+1):W[d.getDay()][0].toUpperCase()}</span><span><h3>${esc(e.title)}</h3><span class="sub">${[e.time,town(e)].filter(Boolean).map(esc).join(' · ')}</span>${RM.has(e.id)&&!o?' <i class="em" role="img" aria-label="Meeldetuletus">🔔</i>':''}${soon?` <span class="soon">${e.time||town(e)?'· ':''}${soon}</span>`:''}</span>${pict(e)}</summary>
 <div class="more">${row('📅',full(e.date)+(e.end?' – '+full(e.end).toLowerCase():''))}${row('🕐',e.time?esc(e.time)+(e.timeEnd?'–'+esc(e.timeEnd):''):e.cat==='tahtpaev'||e.end?'':'Kellaaeg ei ole teada')}${l?row('📍',e.city==='Veebis'?esc(l):`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l)}">${esc(l)}</a>`):''}${row('👐',LG[e.lang])}${row('👥',esc(nm(e.org)))}${row('💶',esc(e.price))}${row('ℹ️',[e.desc,e.note].filter(Boolean).map(esc).join(' '))}
 <div class="btns">${safe(e.url)?`<a class="btn y" target="_blank" rel="noopener" href="${safe(e.url)}">Vaata infot</a>`:''}${safe(e.video)?`<a class="btn" data-pl="${esc(e.id)}" target="_blank" rel="noopener" href="${safe(e.video)}">▶ Video</a>`:''}</div>${o||x?'':`<label class="rem"><input type="checkbox" data-r="${esc(e.id)}" ${RM.has(e.id)?'checked':''}><i class="em">🔔</i>Tuleta mulle meelde</label><p class="rt" ${RM.has(e.id)?'':'hidden'}>${rtxt(e)}</p>`}</div></details>`}
-const SITE=!/(claude|anthropic)/.test(location.hostname);
 const rtxt=e=>(SITE?`Vajuta avanevas aknas „Lisa“. Kalender tuletab meelde ${e.time?'1 päev ja 2 tundi enne':'päev varem kell 9:00'}. Kui aken ei avanenud: `:'Lisa üritus kalendrisse, siis tuleb meeldetuletus: ')+`<a target="_blank" rel="noopener" href="${esc(gcal(e))}">Google’i kalender</a>`;
 function ics(e){const u=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),z=s=>s.replaceAll('-',''),t=s=>String(s||'').replace(/([\\;,])/g,'\\$1').replace(/\n/g,' '),at=(s,c)=>{const d=D(s),[H,m]=c.split(':');d.setHours(+H,+m);return d};
  const s=e.time?at(e.date,e.time):0,n=e.time?(e.timeEnd?at(end(e),e.timeEnd):new Date((e.end?at(e.end,e.time):s).getTime()+36e5)):0,al=x=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(e.title),'TRIGGER:'+x,'END:VALARM'];
@@ -152,7 +157,7 @@ function vids(){const V=DT.videos||[];$('vt').innerHTML=['',...new Set(V.map(v=>
 const grp=(a,k,fn)=>[...new Set(a.map(x=>x[k]))].map(g=>`<h3 class="mh">${esc(g)}</h3><div class="g">${a.filter(x=>x[k]===g).map(fn).join('')}</div>`).join('');
 function rest(){vids();$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.url,LK[l.kind]||['📘','#e4e8ed'],l.title,esc(l.desc||nm(l.org))));
  const lk=(u,t)=>safe(u)?`<a class="btn" target="_blank" rel="noopener" href="${safe(u)}">${t}</a>`:'';
- $('orgs').innerHTML=grp(DT.orgs||[],'group',o=>`<div class="o"><b>${esc(o.name)}</b><div class="btns" style="margin:0">${lk(o.url,/facebook\.com/.test(o.url||'')?'Facebook':'Koduleht')}${lk(o.cal,'Spordikalender')}${lk(o.ig,'Instagram')}${lk(o.fb,'Facebook')}${o.url?'':'<span class="sub">Kodulehte ei leitud</span>'}</div></div>`);
+ $('orgs').innerHTML=grp(DT.orgs||[],'group',o=>`<div class="o"><div class="oh">${lgo(o.abbr)}<b>${esc(o.name)}</b></div><div class="btns" style="margin:0">${lk(o.url,/facebook\.com/.test(o.url||'')?'Facebook':'Koduleht')}${lk(o.cal,'Spordikalender')}${lk(o.ig,'Instagram')}${lk(o.fb,'Facebook')}${o.url?'':'<span class="sub">Kodulehte ei leitud</span>'}</div></div>`);
  const c=D(DT.checked);$('chk').textContent='Info kontrollitud '+c.getDate()+'.'+pad(c.getMonth()+1)+'.'+c.getFullYear()+((D(today)-c)/864e5>2?'. Vaata aeg üle ühingu lehelt.':'')}
 function tab(){const h=location.hash.slice(1),k=['kalender','videod','oppematerjal','uhingud'].includes(h)?h:'kalender';
  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+k;for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
