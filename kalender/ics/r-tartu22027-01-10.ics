@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kameedia.eu//kalender//ET
+BEGIN:VEVENT
+UID:r-tartu22027-01-10@kameedia.eu
+DTSTAMP:20261223T001234Z
+DTSTART:20270110T090000Z
+DTEND:20270110T100000Z
+SUMMARY:Kuuljate jumalateenistus tõlgiga
+LOCATION:Maranata maja\, Teguri 17\, Tartu
+DESCRIPTION:https://www.viipekeelnekogudus.com/tartu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kuuljate jumalateenistus tõlgiga
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kuuljate jumalateenistus tõlgiga
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
