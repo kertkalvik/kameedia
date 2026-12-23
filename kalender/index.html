@@ -172,6 +172,6 @@ for(const s of document.querySelectorAll('.slide')){let x=null,l=0;
  addEventListener('pointermove',e=>{if(x===null)return;const d=e.clientX-x;if(Math.abs(d)>5)s.classList.add('drag');if(s.classList.contains('drag'))s.scrollLeft=l-d});
  addEventListener('pointerup',()=>{x=null;setTimeout(()=>s.classList.remove('drag'),0)});
  s.addEventListener('click',e=>{if(s.classList.contains('drag')){e.stopPropagation();e.preventDefault()}},true)}
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{build(d);$('city').innerHTML='<option value="">Kõik linnad</option>'+[...new Set(A.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'et')).map(c=>`<option>${esc(c)}</option>`).join('');draw();rest()}).catch(()=>{$('list').innerHTML='<p class="empty">Üritusi ei saanud laadida. Ava leht uuesti.</p>'});
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{build(d);$('city').innerHTML='<option value="">Kõik linnad</option>'+[...new Set(A.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'et')).map(c=>`<option>${esc(c)}</option>`).join('');draw();rest()}).catch(()=>{$('list').innerHTML='<p class="empty">Üritusi ei saanud laadida. Ava leht uuesti.</p>'});
 }
 </script></body></html>
