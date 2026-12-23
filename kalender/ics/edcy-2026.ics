@@ -3,15 +3,15 @@ VERSION:2.0
 PRODID:-//kameedia.eu//kalender//ET
 BEGIN:VEVENT
 UID:edcy-2026@kameedia.eu
-DTSTAMP:20261223T001714Z
+DTSTAMP:20261223T111340Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20270104
-SUMMARY:EDCY talvelaager: Called by Name
+SUMMARY:Euroopa kurtide kristlike noorte talvelaager: Called by Name
 LOCATION:IsoKirja\, Keuruu\, Soome
 DESCRIPTION:https://www.viipekeelnekogudus.com/üritused
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:EDCY talvelaager: Called by Name
+DESCRIPTION:Euroopa kurtide kristlike noorte talvelaager: Called by Name
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT

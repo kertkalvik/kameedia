@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kameedia.eu//kalender//ET
+BEGIN:VEVENT
+UID:eklvl-perepaev-2027@kameedia.eu
+DTSTAMP:20261223T111340Z
+DTSTART:20270117T093000Z
+DTEND:20270117T130000Z
+SUMMARY:Aasta alguse perepäev laeval Baltic Queen
+LOCATION:Tallinna sadam\, D-terminal\, laev Baltic Queen\, Tallinn
+DESCRIPTION:https://www.eklvl.ee/aasta-alguse-perepaev-laeval-baltic-quee
+ n/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Aasta alguse perepäev laeval Baltic Queen
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Aasta alguse perepäev laeval Baltic Queen
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
