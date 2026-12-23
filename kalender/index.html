@@ -22,7 +22,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .top{background:var(--card);border-bottom:1px solid var(--line)}.top .w{display:flex;align-items:center;min-height:60px;gap:16px}.top h1{margin-right:auto}
 .tabs{display:flex;gap:4px}.tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:10px;text-decoration:none;color:var(--soft)}
 .tabs a[aria-current]{color:var(--acc);background:#e8eff7;font-weight:600}
-@media(max-width:700px){body{padding-bottom:80px}.top .w{min-height:52px}.tabs{position:fixed;z-index:9;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.tabs a{flex:1;flex-direction:column;gap:2px;font-size:14px;padding:6px 2px}}
+@media(max-width:700px){body{padding-bottom:80px}.top .w{min-height:52px}.tabs{position:fixed;z-index:9;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.tabs{gap:2px}.tabs a{flex:1 1 auto;flex-direction:column;gap:2px;font-size:14px;padding:6px 3px}}
 </style>
 <header class="top"><div class="w"><h1>Viipekeelsed üritused</h1>
 <nav class="tabs" aria-label="Lehed">
@@ -30,6 +30,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <a href="#videod"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4"/></svg>Videod</a>
 <a href="#oppematerjal"><svg class="i" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Õpi</a>
 <a href="#uhingud"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M16 14c3 0 6 2 6 5"/></svg>Ühingud</a>
+<a href="#abi"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/></svg>Abi</a>
 </nav></div></header>
 <main>
 <section id="p-kalender">
@@ -61,7 +62,7 @@ select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(-
 .empty{background:var(--card);border-radius:14px;padding:24px;text-align:center}.empty .em{font-size:44px;display:block;margin-bottom:8px}
 </style>
 <div class="w"><div class="slide" id="cats" role="group" aria-label="Kategooriad"></div>
-<p class="ai"><i class="em">🤖</i><span>Info on kogunud AI. AI võib teha vigu. <b style="font-weight:600">Kontrolli kuupäev ja kellaaeg alati korraldaja lehelt.</b></span></p>
+<p class="ai"><i class="em">🤖</i><span>Info on kogunud AI. AI võib teha vigu. <b style="font-weight:600">Kontrolli kuupäev ja kellaaeg alati korraldaja lehelt.</b> <a href="#abi">Loe lähemalt</a></span></p>
 <div class="lay" id="lay"><div>
 <div class="hd"><h2 id="ttl">Tulevad üritused</h2><select id="city" aria-label="Linn"></select></div>
 <div id="list" aria-live="polite"><p class="empty">Laen üritusi …</p></div>
@@ -84,6 +85,22 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 </section>
 <section id="p-oppematerjal" hidden><div class="w pg"><h2>Õppematerjal</h2><div id="learn"></div></div></section>
 <section id="p-uhingud" hidden><div class="w pg"><h2>Ühingud</h2><p>Siit tuleb kalendri info.</p><div id="orgs"></div></div></section>
+<section id="p-abi" hidden>
+<style>
+.fq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;max-width:760px}.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:60px;padding:10px 14px;font-weight:600;font-size:17px;line-height:1.35;border-radius:14px}.fq summary::-webkit-details-marker{display:none}.fq summary .em{font-size:24px}.fq summary svg{transition:transform .15s}.fq[open] summary svg{transform:rotate(180deg)}
+.fq div{padding:0 16px 16px 56px;display:grid;gap:10px}.pg .fq p{color:var(--ink);margin:0}.fq ul{margin:0;padding-left:20px}.fq b{font-weight:600}@media(max-width:480px){.fq div{padding-left:16px}}
+</style>
+<div class="w pg" style="padding-bottom:20px"><h2>Abi</h2><p style="margin-bottom:14px">Vajuta küsimusele ja loe vastust.</p>
+<details class="fq" open><summary><i class="em">➕</i>Kuidas saan ürituse lisada?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Saada e-kiri aadressile <b>hi@kameedia.eu</b>. Kirjuta:</p><ul><li>ürituse nimi</li><li>kuupäev ja kellaaeg</li><li>koht ja linn</li><li>korraldaja</li><li>hind</li><li>kas üritus on viipekeeles või tõlgiga</li><li>link ja video, kui need on olemas</li></ul><p><a class="btn y" href="mailto:hi@kameedia.eu?subject=Uus%20%C3%BCritus%20kalendrisse&amp;body=Tere%21%0A%0APalun%20lisage%20%C3%BCritus%20kalendrisse.%0A%0A%C3%9Crituse%20nimi%3A%20%0AKuup%C3%A4ev%3A%20%0AKellaaeg%3A%20%0AKoht%20ja%20linn%3A%20%0AKorraldaja%3A%20%0AHind%3A%20%0AKas%20viipekeeles%20v%C3%B5i%20t%C3%B5lgiga%3A%20%0ALink%3A%20%0AVideo%20link%20%28kui%20on%29%3A%20%0A">Kirjuta e-kiri</a></p><p>Kui ühing paneb ürituse oma avalikule lehele koos kuupäevaga, võib see tulla siia ka automaatselt.</p></div></details>
+<details class="fq"><summary><i class="em">🔎</i>Kust info tuleb?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>AI vaatab üks kord päevas läbi ühingute avalikud lehed. Kui seal on uus üritus, lisab AI selle siia. Ühingute nimekiri on lehel <a href="#uhingud">Ühingud</a>.</p></div></details>
+<details class="fq"><summary><i class="em">📝</i>Kas AI loeb ainult teksti?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Jah, AI vajab teksti. See loeb teksti veebilehelt ja postitusest. Mõnikord saab AI lugeda ka teksti plakati pildilt, aga seal võib tulla rohkem vigu.</p><p>Kõige kindlam on kirjutada kuupäev, kellaaeg ja koht tavalise tekstina.</p></div></details>
+<details class="fq"><summary><i class="em">👐</i>Kas AI saab infot viipekeelsest videost?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ei. Siin lehel AI viipekeelt videost ei loe.</p><p>Kui info on ainult videos, siis AI seda ei leia. Palun kirjuta video juurde ka lühike tekst: <b>mis, millal ja kus</b>. Siis saab ürituse siia lisada ja video selle juurde panna.</p></div></details>
+<details class="fq"><summary><i class="em">🔄</i>Mis siis, kui korraldaja muudab aega või jätab ürituse ära?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>AI kontrollib infot üks kord päevas. Muudatus võib jõuda siia hiljem või jääda märkamata.</p><p><b>Enne minekut vaata alati korraldaja lehte.</b> Ava üritus ja vajuta „Vaata infot“.</p><p>Kui oled korraldaja, muuda tekst oma lehel ja kirjuta meile: <b>hi@kameedia.eu</b>.</p></div></details>
+<details class="fq"><summary><i class="em">⚠️</i>Kas info on alati õige?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ei pruugi olla. AI võib eksida kuupäeva, kellaaja või kohaga. Kui leiad vea, kirjuta: <b>hi@kameedia.eu</b>.</p></div></details>
+<details class="fq"><summary><i class="em">❓</i>Miks minu üritust siin ei ole?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Põhjus võib olla selline:</p><ul><li>info on ainult videos</li><li>info on privaatses grupis</li><li>kuupäev puudub</li><li>leht ei avanenud kontrolli ajal</li></ul><p>Saada info e-kirjaga, siis saab ürituse lisada.</p></div></details>
+<details class="fq"><summary><i class="em">🔔</i>Kuidas saan meeldetuletuse?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ava üritus ja pane linnuke „Tuleta mulle meelde“. Seejärel lisa üritus oma telefoni kalendrisse. Kalender saadab sulle teate.</p><p>Kui ürituse aeg hiljem muutub, siis sinu telefoni kalender ise ei muutu.</p></div></details>
+<details class="fq"><summary><i class="em">🗑️</i>Kuidas saab ürituse või video siit ära võtta?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Kui oled korraldaja või video omanik, kirjuta: <b>hi@kameedia.eu</b>. Lisa ürituse või video nimi.</p></div></details>
+</div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><header><b id="dt"></b><button class="btn" id="dx">Sulge</button></header><div id="df"></div><p><a id="da" target="_blank" rel="noopener">Ava algne leht</a></p></dialog>
 <footer class="w" style="color:var(--soft);padding-block:16px;border-top:1px solid var(--line)"><p>Kogu info sellel lehel on kogunud AI (tehisaru). AI võib teha vigu. Enne minekut kontrolli kuupäev, kellaaeg ja koht korraldaja lehelt.</p><p id="chk" style="margin-top:6px"></p></footer>
@@ -162,7 +179,7 @@ function rest(){vids();$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.ur
  const lk=(u,t)=>safe(u)?`<a class="btn" target="_blank" rel="noopener" href="${safe(u)}">${t}</a>`:'';
  $('orgs').innerHTML=grp(DT.orgs||[],'group',o=>`<div class="o"><b>${esc(o.name)}</b><div class="btns" style="margin:0">${lk(o.url,/facebook\.com/.test(o.url||'')?'Facebook':'Koduleht')}${lk(o.cal,'Spordikalender')}${lk(o.ig,'Instagram')}${lk(o.fb,'Facebook')}${o.url?'':'<span class="sub">Kodulehte ei leitud</span>'}</div></div>`);
  const c=D(DT.checked);$('chk').textContent='Info kontrollitud '+c.getDate()+'.'+pad(c.getMonth()+1)+'.'+c.getFullYear()+((D(today)-c)/864e5>2?'. Vaata aeg üle ühingu lehelt.':'')}
-function tab(){const h=location.hash.slice(1),k=['kalender','videod','oppematerjal','uhingud'].includes(h)?h:'kalender';
+function tab(){const h=location.hash.slice(1),k=['kalender','videod','oppematerjal','uhingud','abi'].includes(h)?h:'kalender';
  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+k;for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
 addEventListener('hashchange',tab);tab();
 const mv=n=>{const d=new Date(ym[0],ym[1]+n,1);ym=[d.getFullYear(),d.getMonth()];f.day='';draw()};$('prev').onclick=()=>mv(-1);$('fwd').onclick=()=>mv(1);
