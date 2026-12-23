@@ -218,7 +218,7 @@ function rest(){vids();$('orgl').innerHTML=(DT.orgs||[]).map(o=>`<option value="
 const FM=$('fm'),API='https://viipekeelsed-uritused.kalvik.workers.dev/';let PILT='';
 const cur=()=>FM.elements.m.value;
 function mode(m){FM.elements.m.value=m;document.querySelectorAll('#fm [data-m]').forEach(n=>n.hidden=!n.dataset.m.split(' ').includes(m));FM.querySelectorAll('.bad').forEach(n=>n.classList.remove('bad'));$('msg').hidden=true;$('lh').textContent=m==='muuda'?'Paranda või eemalda':'Lisa üritus';$('ok').hidden=true;FM.hidden=!SITE;$('ainult').hidden=SITE;era()}
-function era(){const on=$('era').checked;$('orgf').hidden=cur()==='muuda'||cur()==='pilt'&&!on;$('orgt').innerHTML=on?'Eraisiku nimi <small>(ei pea)</small>':'Ühingu nimi';$('orgh').hidden=!on;on?$('f-org').removeAttribute('list'):$('f-org').setAttribute('list','orgl')}
+function era(){const on=$('era').checked;$('orgf').hidden=cur()==='muuda';$('orgt').innerHTML=on?'Eraisiku nimi <small>(ei pea)</small>':'Ühingu nimi'+(cur()==='pilt'?' <small>(ei pea)</small>':'');$('orgh').hidden=!on;on?$('f-org').removeAttribute('list'):$('f-org').setAttribute('list','orgl')}
 FM.querySelector('.kes').addEventListener('change',()=>{$('orgf').classList.remove('bad');era()});
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 function bad(ks){FM.querySelectorAll('[data-k]').forEach(n=>{const b=ks.includes(n.dataset.k)&&!n.closest('[hidden]');n.classList.toggle('bad',b);n.querySelectorAll('input,textarea').forEach(i=>i.setAttribute('aria-invalid',b))});const x=FM.querySelector('.bad input,.bad textarea');if(x){x.focus({preventScroll:true});x.closest('.f').scrollIntoView({block:'center'})}}
@@ -235,7 +235,7 @@ $('uus').addEventListener('click',()=>{mode(cur());$('lh').focus()});
 FM.addEventListener('submit',async e=>{e.preventDefault();say('');const m=cur(),el=FM.elements,val=n=>el[n].value.trim(),d={kind:m==='muuda'?'muudatus':'uus',contact:val('contact'),veebileht:el.veebileht.value},ks=[];
  const lnk=n=>{let x=val(n);if(x&&!/^https?:/i.test(x))x='https://'+x;if(x&&!/^https?:\/\/[^\s<>"'.]+\.[^\s<>"']+$/i.test(x))ks.push(n);return x};
  if(m!=='pilt'){d.title=val('title');if(d.title.length<3)ks.push('title')}
- if(m==='muuda'){d.descr=$('f-viga').value.trim();if(d.descr.length<3)ks.push('descr')}else{d.descr=$('f-descr').value.trim();d.url=lnk('url');d.era=$('era').checked;if(d.era)d.org=val('org')}
+ if(m==='muuda'){d.descr=$('f-viga').value.trim();if(d.descr.length<3)ks.push('descr')}else{d.descr=$('f-descr').value.trim();d.url=lnk('url');d.era=$('era').checked;d.org=val('org')}
  if(m==='pilt'){d.pilt=PILT;if(!PILT)ks.push('pilt')}
  if(m==='tekst'){for(const n of ['date','end_date','time','time_end','city','place','org','lang','price'])d[n]=val(n);d.video=lnk('video');if(!d.date)ks.push('date');if(d.end_date&&d.date&&d.end_date<d.date)ks.push('end_date');if(d.city.length<2)ks.push('city');if(!d.era&&d.org.length<2)ks.push('org')}
  if(ks.length){bad(ks);return}
