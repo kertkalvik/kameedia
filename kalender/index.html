@@ -49,11 +49,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
 .mh{font-size:16px;font-weight:600;color:var(--soft);margin:14px 0 8px}.mh:first-child{margin-top:6px}
 .ev{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-.ev summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px}.ev summary::-webkit-details-marker{display:none}
+.ev summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px}.ev summary::-webkit-details-marker{display:none}
 .dt{background:var(--p);border-radius:10px;height:64px;display:grid;align-content:center;text-align:center;font-size:15px;line-height:1.25}.dt b{font-size:22px;font-weight:600}
 .ev h3{font-size:17px;line-height:1.35;font-weight:600}.sub{color:var(--soft)}.soon{color:var(--acc);font-weight:600}
 .pic{font-size:36px;text-align:center}
-.lg{display:block;width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff}.oh{display:flex;align-items:center;gap:12px}
+.lg{display:block;width:auto;height:48px;max-width:88px;object-fit:contain;border-radius:8px;flex:none}@media(max-width:480px){.ev .lg{max-width:68px}}.oh{display:flex;align-items:center;gap:12px}
 .more{padding:0 14px 14px 84px;display:grid;gap:8px}.more p{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media(max-width:480px){.more{padding-left:14px}.ev summary{gap:12px}}
 .rem{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.rem input{width:24px;height:24px;margin:0;accent-color:var(--acc);flex:none}.rem:has(input:checked){background:#e8eff7;border-color:var(--acc)}.more .rt{display:block;color:var(--soft)}
@@ -107,7 +107,7 @@ const loc=e=>[e.place,e.city!=='Välismaa'&&e.city!=='Veebis'?e.city:''].filter(
 const gcal=e=>{const z=s=>s.replaceAll('-','');let q=z(e.date);if(e.time){let te=e.timeEnd||pad(Math.min(23,+e.time.slice(0,2)+1))+e.time.slice(2);q+='T'+e.time.replace(':','')+'00/'+z(end(e))+'T'+te.replace(':','')+'00'}else q+='/'+z(iso(add(D(end(e)),1)));
  return'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Europe/Tallinn&text='+encodeURIComponent(e.title)+'&dates='+q+'&location='+encodeURIComponent(loc(e))+'&details='+encodeURIComponent(e.url||'')};
 // Korraldaja logo tuleb tema enda lehelt; kui seda ei saa näidata, jääb pilt
-const lgo=o=>{const x=(DT.orgs||[]).find(x=>x.abbr===o||x.name===o);return SITE&&x&&/^https:/.test(x.logo||'')?`<img class="lg" loading="lazy" src="${esc(x.logo)}" alt="${esc(x.name)}">`:''},
+const lgo=o=>{const x=(DT.orgs||[]).find(x=>x.abbr===o||x.name===o);return SITE&&x&&/^https:/.test(x.logo||'')?`<img class="lg"${/^#[0-9a-f]{6}$/.test(x.logoBg||'')?` style="background:${x.logoBg};padding:6px"`:''} loading="lazy" src="${esc(x.logo)}" alt="${esc(x.name)}">`:''},
 pict=e=>lgo(e.org)?`<span data-em="${pic(e)}">${lgo(e.org)}</span>`:`<i class="em pic">${pic(e)}</i>`;
 document.addEventListener('error',e=>{const t=e.target;if(!t.matches?.('img.lg'))return;const p=t.parentElement;if(p.dataset.em){const i=document.createElement('i');i.className='em pic';i.textContent=p.dataset.em;p.replaceWith(i)}else t.remove()},true);
 const full=s=>{const d=D(s);return cap(W[d.getDay()])+', '+d.getDate()+'. '+M[d.getMonth()]};
