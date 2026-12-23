@@ -72,6 +72,8 @@ select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(-
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;padding-bottom:20px}
 .r{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;text-decoration:none;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
 .r .t{background:var(--p);border-radius:10px;height:64px;display:grid;place-items:center;font-size:32px}.r b{font-weight:600;font-size:17px;line-height:1.35;display:block}.r small{font-size:15px;color:var(--soft);display:block}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;text-align:left;font:inherit;display:grid;align-content:start}.vc .th{aspect-ratio:16/9;background:var(--p) center/cover;display:grid;place-items:center;font-size:44px}.vc .th i{background:#fffffff0;border-radius:50%;width:56px;height:56px;display:grid;place-items:center}.vc .th svg{width:22px;fill:var(--ink)}.vc>span:last-child{padding:10px 14px 14px}.vc b{font-weight:600;font-size:17px;line-height:1.35;display:block}.vc small{font-size:15px;color:var(--soft)}
+dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(960px,calc(100vw - 24px));max-width:none;max-height:none}dialog.tall{width:min(420px,calc(100vw - 24px))}dialog::backdrop{background:#000a}dialog header{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}dialog header b{flex:1;font-weight:600}dialog iframe{display:block;width:100%;border:0;aspect-ratio:16/9;max-height:calc(100dvh - 130px);background:#000}dialog.tall iframe{aspect-ratio:auto;height:min(740px,calc(100dvh - 130px));background:#fff}dialog p{padding:10px 16px}
 .o{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}.o b{font-weight:600}.o .btn{font-weight:400;padding:6px 12px}
 </style>
 <div class="w pg"><h2>Viipekeelsed videod</h2><p>Vajuta ja vaata.</p><div class="slide" id="vt" role="group" aria-label="Teemad"></div><div class="g" id="vids"></div></div>
@@ -79,6 +81,7 @@ select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(-
 <section id="p-oppematerjal" hidden><div class="w pg"><h2>Õppematerjal</h2><div id="learn"></div></div></section>
 <section id="p-uhingud" hidden><div class="w pg"><h2>Ühingud</h2><p>Siit tuleb kalendri info.</p><div id="orgs"></div></div></section>
 </main>
+<dialog id="dlg" aria-labelledby="dt"><header><b id="dt"></b><button class="btn" id="dx">Sulge</button></header><div id="df"></div><p><a id="da" target="_blank" rel="noopener">Ava algne leht</a></p></dialog>
 <footer class="w" style="color:var(--soft);padding-block:16px;border-top:1px solid var(--line)"><p id="chk"></p></footer>
 <script>
 {
@@ -105,7 +108,7 @@ function card(e){const d=D(e.date),n=Math.round((d-D(today))/864e5),x=e.status==
  soon=x?'Ei toimu':o?'':n<0?'Käib praegu':n===0?'Täna':n===1?'Homme':n<=7?n+' päeva pärast':'',l=loc(e);
  return`<details class="ev" style="--p:${cat(e.cat)[1]}"><summary><span class="dt"><b>${d.getDate()}</b>${e.end?'–'+D(e.end).getDate()+'.'+pad(D(e.end).getMonth()+1):W[d.getDay()][0].toUpperCase()}</span><span><h3>${esc(e.title)}</h3><span class="sub">${[e.time,town(e)].filter(Boolean).map(esc).join(' · ')}</span>${soon?` <span class="soon">${e.time||town(e)?'· ':''}${soon}</span>`:''}</span><i class="em pic">${pic(e)}</i></summary>
 <div class="more">${row('📅',full(e.date)+(e.end?' – '+full(e.end).toLowerCase():''))}${row('🕐',e.time?esc(e.time)+(e.timeEnd?'–'+esc(e.timeEnd):''):e.cat==='tahtpaev'||e.end?'':'Kellaaeg ei ole teada')}${l?row('📍',e.city==='Veebis'?esc(l):`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l)}">${esc(l)}</a>`):''}${row('👐',LG[e.lang])}${row('👥',esc(nm(e.org)))}${row('💶',esc(e.price))}${row('ℹ️',[e.desc,e.note].filter(Boolean).map(esc).join(' '))}
-<div class="btns">${safe(e.url)?`<a class="btn y" target="_blank" rel="noopener" href="${safe(e.url)}">Vaata infot</a>`:''}${safe(e.video)?`<a class="btn" target="_blank" rel="noopener" href="${safe(e.video)}">Video</a>`:''}${o||x?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(gcal(e))}">Lisa kalendrisse</a>`}</div></div></details>`}
+<div class="btns">${safe(e.url)?`<a class="btn y" target="_blank" rel="noopener" href="${safe(e.url)}">Vaata infot</a>`:''}${safe(e.video)?`<a class="btn" data-pl="${esc(e.id)}" target="_blank" rel="noopener" href="${safe(e.video)}">▶ Video</a>`:''}${o||x?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(gcal(e))}">Lisa kalendrisse</a>`}</div></div></details>`}
 const match=e=>(!f.cat||e.cat===f.cat)&&(!f.city||e.city===f.city);
 function draw(){
  const has=new Set(A.map(e=>e.cat));$('cats').innerHTML=`<button class="chip" data-c="" aria-pressed="${!f.cat}">Kõik</button>`+Object.keys(C).filter(k=>has.has(k)).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${f.cat===k}"><i class="em">${C[k][2]}</i>${C[k][0]}</button>`).join('');
@@ -120,9 +123,21 @@ function draw(){
  $('list').innerHTML=o||'<p class="empty"><i class="em">🔍</i>Siin ei ole üritusi.</p>';
  $('past').textContent=f.day?'Näita kõiki päevi':f.past?'Tagasi tulevate ürituste juurde':'Vaata möödunud üritusi';$('past').hidden=f.kuu&&!f.day}
 const VT={Raha:['💰','#f7edcc'],Kogukond:['👥','#dde9f8'],Viipekeel:['👐','#dcf0e4'],Usk:['⛪','#e9e4f6']},LK={'Sõnastik':['📖','#dde9f8'],'Õpi ise':['✏️','#f7edcc'],'Lastele':['🧸','#fbe2eb'],'Kursus':['🎓','#dcf0e4']};
+// Claude'i sees on võõrad videoraamid keelatud, seal avaneb video uues aknas
+const EMB=!/(claude|anthropic)/.test(location.hostname);
+function player(v){let m;const u=v.embed||v.url||'';
+ if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/))return{src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1',img:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'};
+ if(m=u.match(/instagram\.com\/(?:\w[\w.]*\/)?(reel|p)\/([\w-]+)/))return{src:'https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/',tall:1};
+ if(/^https:\/\/videoteek\.ead\.ee\/embed\/[\w-]+$/.test(u))return{src:u};return null}
+const vcard=(v,i)=>{const p=EMB&&player(v),t=VT[v.topic]||['🎬','#e4e8ed'],s=(v.len?'▶ '+esc(v.len)+' · ':'')+esc(nm(v.org));
+ return p?`<button class="vc" style="--p:${t[1]}" data-v="${i}"><span class="th"${p.img?` style="background-image:url('${p.img}')"`:''}><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></i></span><span><b>${esc(v.title)}</b><small>${s}</small></span></button>`:tile(v.url,t,v.title,s)};
+function play(v){const p=player(v);if(!p)return;$('dt').textContent=v.title;$('da').href=/^https?:/.test(v.url)?v.url:'#';$('dlg').className=p.tall?'tall':'';const f=document.createElement('iframe');f.src=p.src;f.title=v.title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('df').replaceChildren(f);$('dlg').showModal()}
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').addEventListener('close',()=>$('df').replaceChildren());
+$('vids').onclick=e=>{const b=e.target.closest('[data-v]');if(b)play(DT.videos[b.dataset.v])};
+$('list').addEventListener('click',e=>{const a=e.target.closest('a[data-pl]');if(a&&EMB){const v=A.find(x=>x.id===a.dataset.pl);if(v&&player({url:v.video})){e.preventDefault();play({title:v.title,url:v.video})}}});
 const tile=(u,i,t,s)=>`<a class="r" style="--p:${i[1]}" target="_blank" rel="noopener" href="${safe(u)}"><i class="em t">${i[0]}</i><span><b>${esc(t)}</b><small>${s}</small></span></a>`;
 function vids(){const V=DT.videos||[];$('vt').innerHTML=['',...new Set(V.map(v=>v.topic))].map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${vt===t}">${t&&VT[t]?`<i class="em">${VT[t][0]}</i>`:''}${esc(t||'Kõik')}</button>`).join('');
- $('vids').innerHTML=V.filter(v=>!vt||v.topic===vt).map(v=>tile(v.url,VT[v.topic]||['🎬','#e4e8ed'],v.title,(v.len?'▶ '+esc(v.len)+' · ':'')+esc(nm(v.org)))).join('')}
+ $('vids').innerHTML=V.filter(v=>!vt||v.topic===vt).map(v=>vcard(v,V.indexOf(v))).join('')}
 const grp=(a,k,fn)=>[...new Set(a.map(x=>x[k]))].map(g=>`<h3 class="mh">${esc(g)}</h3><div class="g">${a.filter(x=>x[k]===g).map(fn).join('')}</div>`).join('');
 function rest(){vids();$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.url,LK[l.kind]||['📘','#e4e8ed'],l.title,esc(l.desc||nm(l.org))));
  const lk=(u,t)=>safe(u)?`<a class="btn" target="_blank" rel="noopener" href="${safe(u)}">${t}</a>`:'';
