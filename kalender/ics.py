@@ -23,7 +23,7 @@ for e in E:
         s=u(e['date'],e['time']);f=u(z,e['timeEnd']) if e.get('timeEnd') else u(z,e['time'])+timedelta(hours=1)
         L+=[f'DTSTART:{s:%Y%m%dT%H%M%SZ}',f'DTEND:{f:%Y%m%dT%H%M%SZ}'];A=['-P1D','-PT2H']
     else: L+=['DTSTART;VALUE=DATE:'+e['date'].replace('-',''),'DTEND;VALUE=DATE:'+str(date.fromisoformat(z)+timedelta(1)).replace('-','')];A=['-PT15H']
-    c=e.get('city','');L+=['SUMMARY:'+q(e['title']),'LOCATION:'+q(', '.join(x for x in(e.get('place'),c if c not in('Välismaa','Veebis') else '') if x)),'DESCRIPTION:'+q(e['url'])]
+    c=e.get('city','');L+=['SUMMARY:'+q(e['title']),'LOCATION:'+q(', '.join(x for x in(e.get('place'),c if c not in('Välismaa','Veebis') else '') if x)),'DESCRIPTION:'+q(e.get('url',''))]
     for a in A:L+=['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(e['title']),'TRIGGER:'+a,'END:VALARM']
     open(f"{out}/{e['id']}.ics",'w',newline='').write('\r\n'.join(map(fold,L+['END:VEVENT','END:VCALENDAR','']))) ;n+=1
 print(n,'ics')
