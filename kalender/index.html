@@ -143,7 +143,7 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^https?:\/\//.test(u||'')?esc(u):'';
-const C={sport:['Sport','#fde7da','⚽'],kogudus:['Kogudus','#e9e4f6','⛪'],kultuur:['Kultuur','#dcf0e4','🎭'],noored:['Noored','#fbe2eb','🧑‍🤝‍🧑'],uhing:['Ühingud','#dde9f8','💬'],koolitus:['Koolitus','#f7edcc','🎓'],tahtpaev:['Tähtpäevad','#e4e8ed','📅'],muu:['Muu','#ece9df','🎉']};
+const C={sport:['Sport','#ffc799','⚽'],kogudus:['Kogudus','#c3b1ee','⛪'],kultuur:['Kultuur','#b9ebb8','🎭'],noored:['Noored','#ffc9e0','🧑‍🤝‍🧑'],uhing:['Ühingud','#b8e0ff','💬'],koolitus:['Koolitus','#fff0a3','🎓'],tahtpaev:['Tähtpäevad','#dfe3e8','📅'],muu:['Muu','#dccbb5','🎉']};
 const P=[[/laeval/i,'🚢'],[/\bmale|kiirmale/i,'♟️'],[/sulgpall/i,'🏸'],[/bowling/i,'🎳'],[/võrkpall/i,'🏐'],[/lauatennis/i,'🏓'],[/discgolf/i,'🥏'],[/korvpall/i,'🏀'],[/minigolf/i,'⛳'],[/noole/i,'🎯'],[/orienteeru/i,'🧭'],[/suusa/i,'⛷️'],[/kergejõustik/i,'🏃'],[/maadlus/i,'🤼'],[/kabe|koroona/i,'🎲'],[/lõpetamine/i,'🏆'],[/matk/i,'🥾'],[/giidituur/i,'🏛️'],[/muusika/i,'🎶'],[/jõulu/i,'🎄'],[/laager/i,'🏕️'],[/juubel|ühing 25/i,'🎂'],[/viipekeel(e|te) päev/i,'👐'],[/raha/i,'💰'],[/haridus/i,'🏫'],[/piib/i,'📖'],[/koosolek|kongress/i,'👥']];
 const cat=k=>C[k]||C.uhing,pic=e=>(P.find(p=>p[0].test(e.title))||[0,cat(e.cat)[2]])[1];
 const M=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'],MS=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'],
@@ -188,7 +188,7 @@ function draw(){
  let q='',o='';for(const e of L){const k=e.date.slice(0,7);if(!f.day&&!f.kuu&&k!==q){q=k;o+=`<h3 class="mh">${cap(M[+k.slice(5)-1])}${k.slice(0,4)===String(now.getFullYear())?'':' '+k.slice(0,4)}</h3>`}o+=card(e)}
  $('list').innerHTML=o||'<p class="empty"><i class="em">🔍</i>Siin ei ole üritusi.</p>';
  $('past').textContent=f.day?'Näita kõiki päevi':f.past?'Tagasi tulevate ürituste juurde':'Vaata möödunud üritusi';$('past').hidden=f.kuu&&!f.day}
-const VT={Raha:['💰','#f7edcc'],Kogukond:['👥','#dde9f8'],Viipekeel:['👐','#dcf0e4'],Usk:['⛪','#e9e4f6']},LK={'Sõnastik':['📖','#dde9f8'],'Õpi ise':['✏️','#f7edcc'],'Lastele':['🧸','#fbe2eb'],'Kursus':['🎓','#dcf0e4']};
+const VT={Raha:['💰','#fff0a3'],Kogukond:['👥','#b8e0ff'],Viipekeel:['👐','#b9ebb8'],Usk:['⛪','#c3b1ee']},LK={'Sõnastik':['📖','#b8e0ff'],'Õpi ise':['✏️','#fff0a3'],'Lastele':['🧸','#ffc9e0'],'Kursus':['🎓','#b9ebb8']};
 // Claude'i sees on võõrad videoraamid keelatud, seal avaneb video uues aknas
 const EMB=!/(claude|anthropic)/.test(location.hostname);
 function player(v){let m;const u=v.embed||v.url||'';
@@ -197,7 +197,7 @@ function player(v){let m;const u=v.embed||v.url||'';
  if(!v.wide&&(m=u.match(/instagram\.com\/(?:\w[\w.]*\/)?(reel|p)\/([\w-]+)/)))return{src:'https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/',ig:1};
  if(/^(https:\/\/\S+|video\/[\w.-]+)\.mp4$/i.test(u))return{file:u,img:v.img||''};
  if(/^https:\/\/videoteek\.ead\.ee\/embed\/[\w-]+$/.test(u))return{src:u,img:v.img||''};return null}
-const vcard=(v,i)=>{const p=EMB&&player(v),t=VT[v.topic]||['🎬','#e4e8ed'],s=(v.len?'▶ '+esc(v.len)+' · ':'')+esc(nm(v.org));
+const vcard=(v,i)=>{const p=EMB&&player(v),t=VT[v.topic]||['🎬','#dfe3e8'],s=(v.len?'▶ '+esc(v.len)+' · ':'')+esc(nm(v.org));
  const im0=/^img\//.test(v.img||'')?v.img:(p&&p.img)||v.img||'',im=/^(https:\/\/|img\/)/.test(im0)?im0:'',loc1=im0.startsWith('img/'),ig=EMB&&!p&&/instagram\.com/.test(v.url||''),inn=`<span class="th">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}<em class="em">${t[0]}</em>${ig?'<small>Avaneb Instagramis</small>':'<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></i>'}</span><span><b>${esc(v.title)}</b><small>${s}</small></span>`;
  return p?`<button class="vc" style="--p:${t[1]}" data-v="${i}">${inn}</button>`:(EMB||loc1)&&safe(v.url)?`<a class="vc" style="--p:${t[1]}" target="_blank" rel="noopener" href="${safe(v.url)}">${inn}</a>`:tile(v.url,t,v.title,s)};
 function play(v){const p=player(v);if(!p)return;$('dt').textContent=v.title;$('da').href=/^https?:/.test(v.url)?v.url:'#';$('dlg').className=p.ig?'ig':'';if(p.file){const m=document.createElement('video');m.src=p.file;m.controls=m.autoplay=m.playsInline=true;$('df').replaceChildren(m);$('dlg').showModal();return}
@@ -212,7 +212,7 @@ const tile=(u,i,t,s)=>`<a class="r" style="--p:${i[1]}" target="_blank" rel="noo
 function vids(){const V=DT.videos||[];$('vt').innerHTML=['',...new Set(V.map(v=>v.topic))].map(t=>`<button class="chip" ${t&&VT[t]?`style="--p:${VT[t][1]}"`:''} data-t="${esc(t)}" aria-pressed="${vt===t}">${t&&VT[t]?`<i class="em">${VT[t][0]}</i>`:''}${esc(t||'Kõik')}</button>`).join('');
  $('vids').innerHTML=V.filter(v=>!vt||v.topic===vt).map(v=>vcard(v,V.indexOf(v))).join('')}
 const grp=(a,k,fn)=>[...new Set(a.map(x=>x[k]))].map(g=>`<h3 class="mh">${esc(g)}</h3><div class="g">${a.filter(x=>x[k]===g).map(fn).join('')}</div>`).join('');
-function rest(){vids();$('orgl').innerHTML=(DT.orgs||[]).map(o=>`<option value="${esc(o.name)}">`).join('');$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.url,LK[l.kind]||['📘','#e4e8ed'],l.title,esc(l.desc||nm(l.org))));
+function rest(){vids();$('orgl').innerHTML=(DT.orgs||[]).map(o=>`<option value="${esc(o.name)}">`).join('');$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.url,LK[l.kind]||['📘','#dfe3e8'],l.title,esc(l.desc||nm(l.org))));
  const lk=(u,t)=>safe(u)?`<a class="btn" target="_blank" rel="noopener" href="${safe(u)}">${t}</a>`:'';
  $('orgs').innerHTML=grp(DT.orgs||[],'group',o=>`<div class="o"><b>${esc(o.name)}</b><div class="btns" style="margin:0">${lk(o.url,/facebook\.com/.test(o.url||'')?'Facebook':'Koduleht')}${lk(o.cal,'Spordikalender')}${lk(o.ig,'Instagram')}${lk(o.fb,'Facebook')}${o.url?'':'<span class="sub">Kodulehte ei leitud</span>'}</div></div>`);
  const c=D(DT.checked);$('chk').textContent='Info kontrollitud '+c.getDate()+'.'+pad(c.getMonth()+1)+'.'+c.getFullYear()+((D(today)-c)/864e5>2?'. Vaata aeg üle ühingu lehelt.':'')}
