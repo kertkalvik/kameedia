@@ -37,7 +37,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <style>
 .slide{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 28px 10px 4px;margin-inline:-4px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000)}.slide::-webkit-scrollbar{display:none}.slide.drag{cursor:grabbing}.slide.drag *{pointer-events:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);white-space:nowrap}.chip .em{font-size:20px}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.chip[style]{background:var(--p);border-color:color-mix(in srgb,var(--p) 85%,#1f2730)}.chip[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);font-weight:600}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding-block:4px 32px}
 .sw{display:none;background:#e6e9ed;border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}.sw button{flex:1;min-height:44px;border:0;border-radius:9px;background:none}.sw button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px #0002}
 @media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr);gap:0}.sw{display:flex}.lay:not(.kuu) .cal{display:none}.lay.kuu .cal{margin-bottom:16px}.side{order:-1}}
@@ -177,7 +177,7 @@ async function remind(e){const p='ics/'+encodeURIComponent(e.id)+'.ics';try{if((
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(e)],{type:'text/calendar'}));a.download='uritus.ics';document.body.append(a);a.click();a.remove()}
 const match=e=>(!f.mine||RM.has(e.id))&&(!f.cat||e.cat===f.cat)&&(!f.city||e.city===f.city);
 function draw(){
- const has=new Set(A.map(e=>e.cat));$('cats').innerHTML=`<button class="chip" data-c="" aria-pressed="${!f.cat&&!f.mine}">Kõik</button>`+(RM.size?`<button class="chip" data-c="*" aria-pressed="${f.mine}"><i class="em">🔔</i>Minu</button>`:'')+Object.keys(C).filter(k=>has.has(k)).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${f.cat===k}"><i class="em">${C[k][2]}</i>${C[k][0]}</button>`).join('');
+ const has=new Set(A.map(e=>e.cat));$('cats').innerHTML=`<button class="chip" data-c="" aria-pressed="${!f.cat&&!f.mine}">Kõik</button>`+(RM.size?`<button class="chip" data-c="*" aria-pressed="${f.mine}"><i class="em">🔔</i>Minu</button>`:'')+Object.keys(C).filter(k=>has.has(k)).map(k=>`<button class="chip" style="--p:${C[k][1]}" data-c="${k}" aria-pressed="${f.cat===k}"><i class="em">${C[k][2]}</i>${C[k][0]}</button>`).join('');
  $('lay').classList.toggle('kuu',f.kuu);$('vl').setAttribute('aria-pressed',!f.kuu);$('vk').setAttribute('aria-pressed',f.kuu);
  const[y,m]=ym,mk=y+'-'+pad(m+1),off=(new Date(y,m,1).getDay()||7)-1,N=new Date(y,m+1,0).getDate();$('mname').textContent=cap(M[m])+' '+y;
  let h='ETKNRLP'.split('').map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(off);
@@ -209,7 +209,7 @@ $('list').addEventListener('change',ev=>{const c=ev.target.closest('[data-r]');i
  if(!RM.size)f.mine=false;draw();const n=document.querySelector(`[data-r="${CSS.escape(id)}"]`);if(n){n.closest('details').open=true;n.focus({preventScroll:true})}if(c.checked&&SITE)remind(e)});
 $('list').addEventListener('click',e=>{const a=e.target.closest('a[data-pl]');if(a&&EMB){const v=A.find(x=>x.id===a.dataset.pl);if(v&&player({url:v.video,wide:v.videoWide})){e.preventDefault();play({title:v.title,url:v.video,wide:v.videoWide})}}});
 const tile=(u,i,t,s)=>`<a class="r" style="--p:${i[1]}" target="_blank" rel="noopener" href="${safe(u)}"><i class="em t">${i[0]}</i><span><b>${esc(t)}</b><small>${s}</small></span></a>`;
-function vids(){const V=DT.videos||[];$('vt').innerHTML=['',...new Set(V.map(v=>v.topic))].map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${vt===t}">${t&&VT[t]?`<i class="em">${VT[t][0]}</i>`:''}${esc(t||'Kõik')}</button>`).join('');
+function vids(){const V=DT.videos||[];$('vt').innerHTML=['',...new Set(V.map(v=>v.topic))].map(t=>`<button class="chip" ${t&&VT[t]?`style="--p:${VT[t][1]}"`:''} data-t="${esc(t)}" aria-pressed="${vt===t}">${t&&VT[t]?`<i class="em">${VT[t][0]}</i>`:''}${esc(t||'Kõik')}</button>`).join('');
  $('vids').innerHTML=V.filter(v=>!vt||v.topic===vt).map(v=>vcard(v,V.indexOf(v))).join('')}
 const grp=(a,k,fn)=>[...new Set(a.map(x=>x[k]))].map(g=>`<h3 class="mh">${esc(g)}</h3><div class="g">${a.filter(x=>x[k]===g).map(fn).join('')}</div>`).join('');
 function rest(){vids();$('orgl').innerHTML=(DT.orgs||[]).map(o=>`<option value="${esc(o.name)}">`).join('');$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.url,LK[l.kind]||['📘','#e4e8ed'],l.title,esc(l.desc||nm(l.org))));
