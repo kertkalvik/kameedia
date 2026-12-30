@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kameedia.eu//kalender//ET
+BEGIN:VEVENT
+UID:reisiohtu-2027-01-05@kameedia.eu
+DTSTAMP:20261230T225727Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Reisiõhtu: üksi läbi Lõuna-Ameerika ja Antarktika
+LOCATION:Tallinna kurtide maja\, Nõmme tee 2\, Tallinn
+DESCRIPTION:https://www.facebook.com/Melisa.Ozerska/posts/pfbid034tecAHd8
+ S2zKaM6qagkwiR87uik2ZsWUkkwBn8DDdxy61akFPEftL6fxZDM3CNqtl
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reisiõhtu: üksi läbi Lõuna-Ameerika ja Antarktika
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
