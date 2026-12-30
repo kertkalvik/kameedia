@@ -73,7 +73,7 @@ select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(-
 <p class="ai"><i class="em">🤖</i><span>Info on kogunud AI. AI võib teha vigu. <b style="font-weight:600">Kontrolli kuupäev ja kellaaeg alati korraldaja lehelt.</b> <a href="#abi">Loe lähemalt</a></span></p>
 <div class="lay" id="lay"><div>
 <div class="hd"><h2 id="ttl">Tulevad üritused</h2><select id="city" aria-label="Linn"></select></div>
-<div class="duo"><a class="btn add" href="#lisa"><i class="em">➕</i>Lisa üritus</a><a class="btn add" href="#teavitused"><i class="em">🔔</i><span id="tvn">Teavitused</span></a></div>
+<div class="duo"><a class="btn add" href="#lisa"><i class="em">➕</i>Lisa üritus</a><a class="btn add" href="#teavitused"><i class="em">🔔</i><span id="tvn">Teavitused</span></a></div><a class="btn add" id="avl" href="#avaekraan" hidden style="width:100%;margin-bottom:4px"><i class="em">📱</i>Pane leht avaekraanile</a>
 <div id="list" aria-live="polite"><p class="empty">Laen üritusi …</p></div>
 <div class="btns"><button class="btn" id="past"></button></div></div>
 <div class="side"><div class="sw" role="group" aria-label="Vaade"><button id="vl" aria-pressed="true">Nimekiri</button><button id="vk" aria-pressed="false">Kuukalender</button></div>
@@ -146,6 +146,13 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <p style="color:var(--soft);font-size:15px">Nime ega e-posti pole vaja. Salvestame ainult sinu telefoni teavituse aadressi, valitud liigid ja märgitud üritused. Kui lülitad välja, kustutame need.</p></div>
 <button class="btn" id="tv-i" hidden>📲 Lisa avaekraanile</button>
 </div></div></section>
+<section id="p-avaekraan" hidden><style>#avd{display:grid;gap:22px;max-width:620px;padding-bottom:24px}#avd h3{margin-bottom:8px}</style>
+<div class="w pg"><h2>Pane leht avaekraanile</h2><p style="margin-bottom:14px">Siis avaneb leht ühe vajutusega nagu äpp. Tasuta, poest pole vaja midagi laadida.</p>
+<p class="note" id="av-ok" hidden style="max-width:620px;margin-bottom:14px">✅ Leht on juba sinu avaekraanil.</p>
+<div id="avd"><button class="btn y" id="av-i" hidden>📲 Lisa kohe avaekraanile</button>
+<div id="av-ios"><h3 class="mh">iPhone</h3><ol class="st"><li><span>Ava leht Safaris <small>kameedia.eu/kalender</small></span><i class="em" style="font-size:28px;justify-self:center">🧭</i></li><li><span>Vajuta „Jaga“ <small>Kui seda nuppu ei näe, vajuta enne ⋯</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li><li><span>Vali „Add to Home Screen“ <small>Keri nimekirjas alla</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></li><li><span>Vajuta „Add“ <small>Ikoon on nüüd avaekraanil</small></span><img src="icon/180.png" alt="" width="40" height="40" style="border-radius:9px;justify-self:center"></li></ol></div>
+<div id="av-and"><h3 class="mh">Android</h3><ol class="st"><li><span>Ava leht Chrome’is <small>kameedia.eu/kalender</small></span><i class="em" style="font-size:28px;justify-self:center">🌐</i></li><li><span>Vajuta ⋮ <small>See on üleval paremal nurgas</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></li><li><span>Vali „Lisa avaekraanile“ <small>Mõnes telefonis on „Installi rakendus“ või „Add to Home screen“</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></li><li><span>Kinnita <small>Ikoon on nüüd avaekraanil</small></span><img src="icon/180.png" alt="" width="40" height="40" style="border-radius:9px;justify-self:center"></li></ol></div>
+<a class="btn" href="#teavitused">🔔 Lülita sisse ka teavitused</a></div></div></section>
 <section id="p-abi" hidden>
 <style>
 .fq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;max-width:760px}.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:60px;padding:10px 14px;font-weight:600;font-size:17px;line-height:1.35;border-radius:14px}.fq summary::-webkit-details-marker{display:none}.fq summary .em{font-size:24px}.fq summary svg{transition:transform .15s}.fq[open] summary svg{transform:rotate(180deg)}
@@ -160,6 +167,7 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <details class="fq"><summary><i class="em">⚠️</i>Kas info on alati õige?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ei pruugi olla. AI võib eksida kuupäeva, kellaaja või kohaga. Kui leiad vea, <a href="#lisa-muuda">täida ankeet</a>.</p></div></details>
 <details class="fq"><summary><i class="em">❓</i>Miks minu üritust siin ei ole?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Põhjus võib olla selline:</p><ul><li>info on ainult videos</li><li>info on privaatses grupis</li><li>kuupäev puudub</li><li>leht ei avanenud kontrolli ajal</li></ul><p><a href="#lisa">Täida ankeet</a>, siis saab ürituse lisada.</p></div></details>
 <details class="fq"><summary><i class="em">🔔</i>Kuidas saan meeldetuletuse?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ava üritus ja pane linnuke „Tuleta mulle meelde“. Kui sinu <a href="#teavitused">teavitused</a> on sees, saadame teate 1 päev ja 2 tundi enne.</p><p>Kui teavitused ei ole sees, lisa üritus oma telefoni kalendrisse. Siis saadab teate kalender.</p><p>Kui ürituse aeg hiljem muutub, siis sinu telefoni kalender ise ei muutu.</p></div></details>
+<details class="fq"><summary><i class="em">📱</i>Kuidas panen lehe telefoni avaekraanile?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Siis avaneb leht ühe vajutusega nagu äpp.</p><p><a class="btn y" href="#avaekraan">Vaata õpetust</a></p></div></details>
 <details class="fq"><summary><i class="em">📲</i>Kas saan teate, kui tuleb uus üritus?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Jah. Lülita sisse <a href="#teavitused">teavitused</a> ja vali, millised üritused sind huvitavad.</p><p>iPhone’is pead lehe enne avaekraanile lisama. Juhend on samal lehel.</p></div></details>
 <details class="fq"><summary><i class="em">🗑️</i>Kuidas saab ürituse või video siit ära võtta?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Kui oled korraldaja või video omanik, <a href="#lisa-muuda">täida ankeet</a>. Kirjuta ürituse või video nimi ja et soovid selle eemaldada.</p></div></details>
 </div></section>
@@ -248,7 +256,7 @@ const PA='https://viipekeelsed-teavitused.kalvik.workers.dev/',PK='BCGibY5uz-m1s
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),INST=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let BIP=null;
 const tvkeep=()=>{try{localStorage.setItem('viipe-teated',JSON.stringify(TV))}catch{}$('tvn').textContent=TV.on?'Teated on sees':'Teavitused'};
 if(PSW)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;$('tv-i').hidden=false});addEventListener('appinstalled',()=>{BIP=null;$('tv-i').hidden=true});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;$('tv-i').hidden=$('av-i').hidden=false});addEventListener('appinstalled',()=>{BIP=null;$('tv-i').hidden=true});
 $('tv-i').onclick=async()=>{if(BIP){BIP.prompt();await BIP.userChoice;BIP=null;$('tv-i').hidden=true}};
 $('tv-c').insertAdjacentHTML('beforeend',Object.keys(C).map(k=>`<label class="rem" style="--p:${C[k][1]}"><input type="checkbox" value="${k}" ${TV.cats.includes(k)?'checked':''}>${C[k][0]}</label>`).join(''));
 const tvmsg=(t,ok)=>{$('tv-m').textContent=ok?'':t;$('tv-m').hidden=ok||!t;$('tv-ok').textContent=ok?t:'';$('tv-ok').hidden=!ok};
@@ -266,6 +274,10 @@ $('tv-p').onclick=async()=>{try{await tvsync(true);tvmsg('Proovi teade on saadet
 $('tv-x').onclick=async()=>{try{const g=await navigator.serviceWorker.ready,u=await g.pushManager.getSubscription();if(u){await tvpost('loobu',{sub:{endpoint:u.endpoint}});await u.unsubscribe()}TV.on=false;tvkeep();tv();draw();tvmsg('Teavitused on väljas.',1)}catch{tvmsg('Ei õnnestunud. Kontrolli internetti ja proovi uuesti.')}};
 let tvw;$('tv-c').onchange=()=>{TV.cats=[...$('tv-c').querySelectorAll(':checked')].map(x=>x.value);tvkeep();if(TV.on){clearTimeout(tvw);tvw=setTimeout(()=>tvsync().then(()=>tvmsg('Salvestatud.',1)).catch(()=>tvmsg('Valikut ei saanud salvestada. Proovi uuesti.')),700)}};
 // Teatest avatud üritus: #u=<id>
+const PHONE=IOS||/Android/.test(navigator.userAgent);
+function avn(){let v=0;try{v=localStorage.getItem('viipe-ava')}catch{}$('avl').hidden=!SITE||!PHONE||INST()||!!v}
+function avk(){$('av-ok').hidden=!INST();$('av-i').hidden=!BIP;if(!IOS&&PHONE)$('av-ios').before($('av-and'));try{localStorage.setItem('viipe-ava','1')}catch{}}
+$('av-i').onclick=async()=>{if(BIP){BIP.prompt();await BIP.userChoice;BIP=null;$('av-i').hidden=$('tv-i').hidden=true}};
 function evlink(){const m=location.hash.match(/^#u=([\w-]+)$/),e=m&&A.find(x=>x.id===m[1]);if(!e)return;Object.assign(f,{mine:false,cat:'',city:'',day:'',kuu:false,past:over(e)});$('city').value='';draw();const n=document.querySelector(`[data-ev="${CSS.escape(e.id)}"]`);if(n){n.open=true;n.scrollIntoView({block:'center'})}}
 const FM=$('fm'),API='https://viipekeelsed-uritused.kalvik.workers.dev/';let PILT='';
 const cur=()=>FM.elements.m.value;
@@ -298,8 +310,8 @@ FM.addEventListener('submit',async e=>{e.preventDefault();say('');const m=cur(),
  if(er==='fields'){bad(ff);say('Kontrolli punasega märgitud kohti.');return}
  say(er==='rate'?'Liiga palju saatmisi korraga. Oota 1 minut ja proovi uuesti.':er==='net'?'Info ei läinud teele. Kontrolli internetti ja vajuta uuesti „Saada“. Sinu tekst on alles.':'Info ei läinud teele. Proovi hiljem uuesti. Sinu tekst on alles.')});
 mode('pilt');
-function tab(){const h=location.hash.slice(1).replace('lisa-muuda','lisa'),k=['kalender','videod','oppematerjal','uhingud','abi','lisa','teavitused'].includes(h)?h:'kalender';if(k==='lisa')mode(location.hash==='#lisa-muuda'?'muuda':cur()==='muuda'?'pilt':cur());
- for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+k;for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);if(k==='teavitused')tv();evlink()}
+function tab(){const h=location.hash.slice(1).replace('lisa-muuda','lisa'),k=['kalender','videod','oppematerjal','uhingud','abi','lisa','teavitused','avaekraan'].includes(h)?h:'kalender';if(k==='lisa')mode(location.hash==='#lisa-muuda'?'muuda':cur()==='muuda'?'pilt':cur());
+ for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+k;for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);if(k==='teavitused')tv();if(k==='avaekraan')avk();avn();evlink()}
 addEventListener('hashchange',tab);tab();
 const mv=n=>{const d=new Date(ym[0],ym[1]+n,1);ym=[d.getFullYear(),d.getMonth()];f.day='';draw()};$('prev').onclick=()=>mv(-1);$('fwd').onclick=()=>mv(1);
 $('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.d;f.day=f.day===k?'':k;draw();document.querySelector(`[data-d="${k}"]`).focus({preventScroll:true});if(f.day&&f.kuu)$('ttl').scrollIntoView({block:'nearest'})};
