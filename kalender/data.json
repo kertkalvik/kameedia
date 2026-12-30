@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-30",
+"checked": "2026-12-31",
 "events": [
 {"id": "eksl-2026-01-24", "date": "2026-01-24", "title": "Eesti kurtide meistrivõistlused: kabe", "cat": "sport", "org": "EKSL", "city": "Tartu", "place": "Turu Spordihoone, Turu 8", "url": "https://dev.kurtidespordiliit.ee/spordikalender/spordikalendrid/2026/eesti-kurtide-kabe-meistrivoistlused-2026"},
 {"id": "eksl-2026-02-14", "date": "2026-02-14", "title": "Eesti kurtide meistrivõistlused: suusatamine", "cat": "sport", "org": "EKSL", "city": "Mõedaku", "status": "tühistatud", "url": "http://www.kurtidespordiliit.ee/index.php?page=spordikalender-2025"},
@@ -51,7 +51,7 @@
 {"id": "vky-matk-2026", "date": "2026-12-26", "title": "Jõulumatk", "cat": "kultuur", "org": "VKÜ", "city": "Võrumaa", "note": "Kellaaega ja kohta ei ole lehel kirjas. Küsi ühingult.", "url": "https://www.vky.ee/tegevused/2026-2/joulumatk/"},
 {"id": "kog-2026-12-27", "date": "2026-12-27", "time": "13:30", "timeEnd": "15:00", "title": "Viipekeelne jumalateenistus", "cat": "kogudus", "org": "Viipekeelne kogudus", "city": "Tallinn", "place": "Toompea 3, väike saal", "lang": "evk", "desc": "Pärast teenistust on kohvik kell 15:00.", "url": "https://www.viipekeelnekogudus.com/kuukava"},
 {"id": "edcy-2026", "date": "2026-12-29", "end": "2027-01-03", "title": "Euroopa kurtide kristlike noorte talvelaager: Called by Name", "cat": "noored", "org": "EDCY", "city": "Välismaa", "place": "IsoKirja, Keuruu, Soome", "desc": "Oodatud on viipekeelt oskavad noored, 18–35 aastat. Buss väljub Helsingi lennujaamast 29.12 kell 14:00.", "price": "300 €", "url": "https://www.viipekeelnekogudus.com/üritused"},
-{"id": "tuur-2027-01-02", "date": "2027-01-02", "time": "12:00", "timeEnd": "14:00", "title": "Giidituur: avasta Pärnut viipekeeles", "cat": "kultuur", "org": "PKÜ", "city": "Pärnu", "place": "Pärnu Raekoda, Uus 4", "lang": "evk", "desc": "Giid Anne Sepping. Vaja on eelregistreerimist.", "price": "20 €", "url": "https://fienta.com/et/s/giidiga-tuur-avasta-parnut-viipekeeles-3"},
+{"id": "tuur-2027-01-02", "date": "2027-01-10", "time": "12:00", "timeEnd": "14:00", "title": "Giidituur: avasta Pärnut viipekeeles", "cat": "kultuur", "org": "PKÜ", "city": "Pärnu", "place": "Pärnu Raekoda, Uus 4", "lang": "evk", "desc": "Giid Anne Sepping. Vaja on eelregistreerimist. Kell 15:00 on tuur rahvusvahelises viipekeeles.", "price": "20 €", "url": "https://fienta.com/et/s/giidiga-tuur-avasta-parnut-viipekeeles-3", "note": "Kuupäev muutus: varem oli kirjas 2. jaanuar."},
 {"id": "kog-2027-01-03", "date": "2027-01-03", "time": "10:30", "timeEnd": "12:30", "title": "Kuuljate jumalateenistus tõlgiga", "cat": "kogudus", "org": "EKNK Toompea", "city": "Tallinn", "place": "Toompea 3, suur saal", "lang": "tolk", "url": "https://www.viipekeelnekogudus.com/kuukava"},
 {"id": "reisiohtu-2027-01-05", "date": "2027-01-05", "title": "Reisiõhtu: üksi läbi Lõuna-Ameerika ja Antarktika", "cat": "kultuur", "org": "Eraisik", "city": "Tallinn", "place": "Tallinna kurtide maja, Nõmme tee 2", "desc": "Kurt rändur räägib oma reisist ning näitab fotosid ja videoid. Kestab 2–2,5 tundi. Hinna sees on suupisted ja joogid. Vaja on registreeruda, link on postituses.", "note": "Algab õhtul, täpset kellaaega ei ole kirjas. Üritus toimub ainult siis, kui registreerub vähemalt 15–20 inimest. Korraldaja on eraisik.", "price": "25 €", "url": "https://www.facebook.com/Melisa.Ozerska/posts/pfbid034tecAHd8S2zKaM6qagkwiR87uik2ZsWUkkwBn8DDdxy61akFPEftL6fxZDM3CNqtl"},
 {"id": "kog-2027-01-10", "date": "2027-01-10", "time": "13:30", "timeEnd": "15:00", "title": "Viipekeelne jumalateenistus", "cat": "kogudus", "org": "Viipekeelne kogudus", "city": "Tallinn", "place": "Toompea 3, väike saal", "lang": "evk", "desc": "Pärast teenistust on kohvik kell 15:00.", "url": "https://www.viipekeelnekogudus.com/kuukava"},
@@ -77,7 +77,7 @@
 
 ],
 "videos": [
-{"title": "Poliitikute viipenimed", "org": "EVS", "topic": "Viipekeel", "url": "https://www.instagram.com/eestiviipekeel/reel/DhiqE3DJYq4/", "wide": true},
+{"title": "Poliitikute viipenimed", "org": "EVS", "topic": "Viipekeel", "url": "https://www.instagram.com/eestiviipekeel/reel/DhiqE3DJYq4/", "wide": true, "img": "img/ig-DhiqE3DJYq4.jpg"},
 {"title": "Eesti Kurtide Liidu jõulu- ja uusaastatervitus 2026", "org": "EKL", "topic": "Kogukond", "url": "https://videoportaal.ead.ee/video-detail/5244", "embed": "https://videoteek.ead.ee/embed/6b2c082d130a9", "img": "img/ekl-5244.jpg"},
 {"title": "Investeerimine", "org": "EKNO", "len": "13:39", "topic": "Raha", "url": "https://www.youtube.com/watch?v=sdNWcjbK8vs", "img": "img/yt-sdNWcjbK8vs.jpg"},
 {"title": "Pension", "org": "EKNO", "len": "8:34", "topic": "Raha", "url": "https://www.youtube.com/watch?v=b8axVotf4As", "img": "img/yt-b8axVotf4As.jpg"},

@@ -3,9 +3,9 @@ VERSION:2.0
 PRODID:-//kameedia.eu//kalender//ET
 BEGIN:VEVENT
 UID:tuur-2027-01-02@kameedia.eu
-DTSTAMP:20261230T225727Z
-DTSTART:20270102T100000Z
-DTEND:20270102T120000Z
+DTSTAMP:20261230T231257Z
+DTSTART:20270110T100000Z
+DTEND:20270110T120000Z
 SUMMARY:Giidituur: avasta Pärnut viipekeeles
 LOCATION:Pärnu Raekoda\, Uus 4\, Pärnu
 DESCRIPTION:https://fienta.com/et/s/giidiga-tuur-avasta-parnut-viipekeele
