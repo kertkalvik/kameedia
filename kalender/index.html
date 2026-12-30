@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon/192.png"><link rel="apple-touch-icon" href="icon/180.png"><meta name="apple-mobile-web-app-title" content="Üritused"><meta name="theme-color" content="#ffffff">
 <title>Viipekeelsed üritused</title>
 <meta name="claude:search" content="Eesti kurtide ja viipekeelsete ürituste kalender ühes kohas. Lihtne hele nimekiri piltidega, kuukalender, kategooriad ja linnad, viipekeelsed videod, õppematerjal ja ühingute lehed. Estonian Sign Language events calendar, deaf community events.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
@@ -65,7 +66,7 @@ select{min-height:44px;max-width:170px;border-radius:10px;border:1px solid var(-
 <p class="ai"><i class="em">🤖</i><span>Info on kogunud AI. AI võib teha vigu. <b style="font-weight:600">Kontrolli kuupäev ja kellaaeg alati korraldaja lehelt.</b> <a href="#abi">Loe lähemalt</a></span></p>
 <div class="lay" id="lay"><div>
 <div class="hd"><h2 id="ttl">Tulevad üritused</h2><select id="city" aria-label="Linn"></select></div>
-<a class="btn add" href="#lisa"><i class="em">➕</i>Lisa üritus</a>
+<div class="duo"><a class="btn add" href="#lisa"><i class="em">➕</i>Lisa üritus</a><a class="btn add" href="#teavitused"><i class="em">🔔</i><span id="tvn">Teavitused</span></a></div>
 <div id="list" aria-live="polite"><p class="empty">Laen üritusi …</p></div>
 <div class="btns"><button class="btn" id="past"></button></div></div>
 <div class="side"><div class="sw" role="group" aria-label="Vaade"><button id="vl" aria-pressed="true">Nimekiri</button><button id="vk" aria-pressed="false">Kuukalender</button></div>
@@ -88,7 +89,7 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <section id="p-uhingud" hidden><div class="w pg"><h2>Ühingud</h2><p>Siit tuleb kalendri info.</p><div id="orgs"></div></div></section>
 <section id="p-lisa" hidden>
 <style>
-.add{gap:10px;width:100%;margin:8px 0 4px;color:var(--acc)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.add{gap:10px;padding-inline:8px;color:var(--acc)}
 #fm{display:grid;gap:16px;max-width:620px;padding-bottom:24px}
 .md{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}.md label{display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:center;font-weight:600;line-height:1.25}.md .em{font-size:28px}.md input{position:absolute;opacity:0;pointer-events:none}.md label:has(:checked){border-color:var(--acc);background:#e8eff7;box-shadow:inset 0 0 0 1px var(--acc)}.md label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .md.kes{grid-template-columns:1fr 1fr}.kes legend{font-weight:600;padding:0;margin-bottom:6px}.kes label{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px}.kes .em{font-size:22px}.f{display:grid;gap:6px}.f>span,.f>label{font-weight:600}.f small{font-weight:400;color:var(--soft);font-size:15px}.f input,.f select,.f textarea{font:inherit;color:inherit;width:100%;max-width:none;min-height:48px;padding:10px 12px;border:1px solid #8a95a1;border-radius:10px;background:var(--card)}.f textarea{min-height:96px;resize:vertical}
@@ -121,6 +122,23 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <p class="msg" id="msg" role="alert" hidden></p>
 <button class="btn y" id="send">Saada</button>
 </form></div></section>
+<section id="p-teavitused" hidden>
+<style>
+.tv{display:grid;gap:14px;max-width:620px;padding-bottom:24px}.tv .btn{min-height:52px}.pg .tv p{color:var(--ink);margin:0}.kc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;border:0;padding:0;margin:0}.kc legend{font-weight:600;margin-bottom:8px;padding:0}.kc .rem{background:var(--p);border-color:color-mix(in srgb,var(--p) 85%,#1f2730);font-weight:400;padding:6px 12px}.kc .rem:has(input:checked){background:var(--p);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}.st li{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;counter-increment:s}.st li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:600}.st svg.i{width:32px;height:32px;color:var(--acc);justify-self:center}.st small{color:var(--soft);font-size:15px;display:block}.tv ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+</style>
+<div class="w pg"><h2 style="margin-bottom:12px">Teavitused</h2><div class="tv">
+<ul><li>🆕 Teade, kui tuleb uus üritus</li><li>🔔 Meeldetuletus 1 päev ja 2 tundi enne üritust, mille märkisid</li><li>⚠️ Teade, kui sinu märgitud üritus muutub või jääb ära</li></ul>
+<div class="empty" id="tv-mujal" hidden><p style="margin-bottom:14px">Teavitused töötavad lehel kameedia.eu/kalender.</p><a class="btn y" target="_blank" rel="noopener" href="https://kameedia.eu/kalender/#teavitused">Ava leht</a></div>
+<div id="tv-ios" hidden><p style="margin-bottom:10px"><b style="font-weight:600">iPhone’is lisa leht kõigepealt avaekraanile:</b></p><ol class="st"><li><span>Vajuta „Jaga“ <small>Kui seda nuppu ei näe, vajuta enne ⋯</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li><li><span>Vali „Add to Home Screen“ <small>Keri nimekirjas alla</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></li><li><span>Ava leht uuelt ikoonilt <small>See on sinu avaekraanil</small></span><img src="icon/180.png" alt="" width="40" height="40" style="border-radius:9px;justify-self:center"></li><li><span>Vajuta seal „Teavitused“ ja lülita sisse</span><i class="em" style="font-size:28px;justify-self:center">🔔</i></li></ol></div>
+<p class="note" id="tv-ei" hidden></p>
+<div id="tv-main" hidden style="display:grid;gap:14px"><p class="note" id="tv-on" hidden>✅ <b style="font-weight:600">Teavitused on sees.</b></p>
+<fieldset class="kc" id="tv-c"><legend>Millised uued üritused sind huvitavad?</legend></fieldset>
+<p class="msg" id="tv-m" role="alert" hidden></p><p id="tv-ok" role="status" style="color:var(--soft)" hidden></p>
+<button class="btn y" id="tv-b">Lülita teavitused sisse</button><button class="btn" id="tv-p" hidden>Saada proovi teade</button><button class="btn" id="tv-x" hidden>Lülita välja</button>
+<p style="color:var(--soft);font-size:15px">Nime ega e-posti pole vaja. Salvestame ainult sinu telefoni teavituse aadressi, valitud liigid ja märgitud üritused. Kui lülitad välja, kustutame need.</p></div>
+<button class="btn" id="tv-i" hidden>📲 Lisa avaekraanile</button>
+</div></div></section>
 <section id="p-abi" hidden>
 <style>
 .fq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;max-width:760px}.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:60px;padding:10px 14px;font-weight:600;font-size:17px;line-height:1.35;border-radius:14px}.fq summary::-webkit-details-marker{display:none}.fq summary .em{font-size:24px}.fq summary svg{transition:transform .15s}.fq[open] summary svg{transform:rotate(180deg)}
@@ -134,7 +152,8 @@ dialog{border:0;padding:0;border-radius:14px;background:var(--card);width:min(96
 <details class="fq"><summary><i class="em">🔄</i>Mis siis, kui korraldaja muudab aega või jätab ürituse ära?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>AI kontrollib infot üks kord päevas. Muudatus võib jõuda siia hiljem või jääda märkamata.</p><p><b>Enne minekut vaata alati korraldaja lehte.</b> Ava üritus ja vajuta „Vaata infot“.</p><p>Kui oled korraldaja, muuda tekst oma lehel ja <a href="#lisa-muuda">täida ankeet</a>.</p></div></details>
 <details class="fq"><summary><i class="em">⚠️</i>Kas info on alati õige?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ei pruugi olla. AI võib eksida kuupäeva, kellaaja või kohaga. Kui leiad vea, <a href="#lisa-muuda">täida ankeet</a>.</p></div></details>
 <details class="fq"><summary><i class="em">❓</i>Miks minu üritust siin ei ole?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Põhjus võib olla selline:</p><ul><li>info on ainult videos</li><li>info on privaatses grupis</li><li>kuupäev puudub</li><li>leht ei avanenud kontrolli ajal</li></ul><p><a href="#lisa">Täida ankeet</a>, siis saab ürituse lisada.</p></div></details>
-<details class="fq"><summary><i class="em">🔔</i>Kuidas saan meeldetuletuse?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ava üritus ja pane linnuke „Tuleta mulle meelde“. Seejärel lisa üritus oma telefoni kalendrisse. Kalender saadab sulle teate.</p><p>Kui ürituse aeg hiljem muutub, siis sinu telefoni kalender ise ei muutu.</p></div></details>
+<details class="fq"><summary><i class="em">🔔</i>Kuidas saan meeldetuletuse?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Ava üritus ja pane linnuke „Tuleta mulle meelde“. Kui sinu <a href="#teavitused">teavitused</a> on sees, saadame teate 1 päev ja 2 tundi enne.</p><p>Kui teavitused ei ole sees, lisa üritus oma telefoni kalendrisse. Siis saadab teate kalender.</p><p>Kui ürituse aeg hiljem muutub, siis sinu telefoni kalender ise ei muutu.</p></div></details>
+<details class="fq"><summary><i class="em">📲</i>Kas saan teate, kui tuleb uus üritus?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Jah. Lülita sisse <a href="#teavitused">teavitused</a> ja vali, millised üritused sind huvitavad.</p><p>iPhone’is pead lehe enne avaekraanile lisama. Juhend on samal lehel.</p></div></details>
 <details class="fq"><summary><i class="em">🗑️</i>Kuidas saab ürituse või video siit ära võtta?<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>Kui oled korraldaja või video omanik, <a href="#lisa-muuda">täida ankeet</a>. Kirjuta ürituse või video nimi ja et soovid selle eemaldada.</p></div></details>
 </div></section>
 </main>
@@ -153,6 +172,7 @@ const SITE=!/(claude|anthropic)/.test(location.hostname);
 let DT={},A=[];const now=new Date(),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=iso(now),
 nm=o=>X[o]||(DT.orgs||[]).find(x=>x.abbr===o)?.name||o,D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),cap=s=>s[0].toUpperCase()+s.slice(1);
 const RK='viipe-meelde';let RM=new Set();try{RM=new Set(JSON.parse(localStorage.getItem(RK)||'[]'))}catch{}
+let TV={on:false,cats:Object.keys(C)};try{TV={...TV,...JSON.parse(localStorage.getItem('viipe-teated')||'{}')}}catch{}
 const f={mine:false,cat:'',city:'',day:'',past:false,kuu:false};let ym=[now.getFullYear(),now.getMonth()],vt='';
 const end=e=>e.end||e.date,over=e=>end(e)<today||(end(e)===today&&!!e.timeEnd&&e.timeEnd<pad(now.getHours())+':'+pad(now.getMinutes()));
 function build(d){DT=d;A=(d.events||[]).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.title);
@@ -166,10 +186,10 @@ const row=(i,t)=>t?`<p><i class="em">${i}</i><span>${t}</span></p>`:'';
 const vimg=e=>safe(e.video)&&/^img\/[\w.-]+$/.test(e.videoImg||'')?e.videoImg:'';
 function card(e){const d=D(e.date),n=Math.round((d-D(today))/864e5),x=e.status==='tühistatud',o=over(e),
  soon=x?'Ei toimu':o?'':n<0?'Käib praegu':n===0?'Täna':n===1?'Homme':n<=7?n+' päeva pärast':'',l=loc(e);
- return`<details class="ev" style="--p:${cat(e.cat)[1]}"><summary><span class="dt"><b>${d.getDate()}</b>${e.end?'–'+D(e.end).getDate()+'.'+pad(D(e.end).getMonth()+1):W[d.getDay()][0].toUpperCase()}</span><span><h3>${esc(e.title)}</h3><span class="sub">${[e.time,town(e)].filter(Boolean).map(esc).join(' · ')}</span>${RM.has(e.id)&&!o?' <i class="em" role="img" aria-label="Meeldetuletus">🔔</i>':''}${soon?` <span class="soon">${e.time||town(e)?'· ':''}${soon}</span>`:''}${e.cat==='tahtpaev'?'':`<span class="tg"><span class="org">${esc(nm(e.org))}</span>${safe(e.video)?'<span class="vt">▶ Video</span>':''}</span>`}</span>${vimg(e)?`<img class="mini" src="${esc(vimg(e))}" alt="" loading="lazy">`:`<i class="em pic">${pic(e)}</i>`}</summary>
+ return`<details class="ev" data-ev="${esc(e.id)}" style="--p:${cat(e.cat)[1]}"><summary><span class="dt"><b>${d.getDate()}</b>${e.end?'–'+D(e.end).getDate()+'.'+pad(D(e.end).getMonth()+1):W[d.getDay()][0].toUpperCase()}</span><span><h3>${esc(e.title)}</h3><span class="sub">${[e.time,town(e)].filter(Boolean).map(esc).join(' · ')}</span>${RM.has(e.id)&&!o?' <i class="em" role="img" aria-label="Meeldetuletus">🔔</i>':''}${soon?` <span class="soon">${e.time||town(e)?'· ':''}${soon}</span>`:''}${e.cat==='tahtpaev'?'':`<span class="tg"><span class="org">${esc(nm(e.org))}</span>${safe(e.video)?'<span class="vt">▶ Video</span>':''}</span>`}</span>${vimg(e)?`<img class="mini" src="${esc(vimg(e))}" alt="" loading="lazy">`:`<i class="em pic">${pic(e)}</i>`}</summary>
 <div class="more">${row('📅',full(e.date)+(e.end?' – '+full(e.end).toLowerCase():''))}${row('🕐',e.time?esc(e.time)+(e.timeEnd?'–'+esc(e.timeEnd):''):e.cat==='tahtpaev'||e.end?'':'Kellaaeg ei ole teada')}${l?row('📍',e.city==='Veebis'?esc(l):`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l)}">${esc(l)}</a>`):''}${row('👐',LG[e.lang])}${row('💶',esc(e.price))}${row('ℹ️',[e.desc,e.note].filter(Boolean).map(esc).join(' '))}
 ${vimg(e)?`<a class="big" data-pl="${esc(e.id)}" target="_blank" rel="noopener" href="${safe(e.video)}"><img src="${esc(vimg(e))}" alt="Vaata videot: ${esc(e.title)}" loading="lazy"></a>`:''}<div class="btns">${safe(e.video)?`<a class="btn y" data-pl="${esc(e.id)}" target="_blank" rel="noopener" href="${safe(e.video)}">▶ Vaata videot${SITE&&player({url:e.video,wide:e.videoWide})?'':' (avaneb uues aknas)'}</a>`:''}${safe(e.url)&&e.url!==e.video?`<a class="btn ${safe(e.video)?'':'y'}" target="_blank" rel="noopener" href="${safe(e.url)}">Vaata infot</a>`:''}</div>${o||x?'':`<label class="rem"><input type="checkbox" data-r="${esc(e.id)}" ${RM.has(e.id)?'checked':''}><i class="em">🔔</i>Tuleta mulle meelde</label><p class="rt" ${RM.has(e.id)?'':'hidden'}>${rtxt(e)}</p>`}</div></details>`}
-const rtxt=e=>(SITE?`Vajuta avanevas aknas „Lisa“. Kalender tuletab meelde ${e.time?'1 päev ja 2 tundi enne':'päev varem kell 9:00'}. Kui aken ei avanenud: `:'Lisa üritus kalendrisse, siis tuleb meeldetuletus: ')+`<a target="_blank" rel="noopener" href="${esc(gcal(e))}">Google’i kalender</a>`;
+const rtxt=e=>(TV.on?`Saadame sulle teate ${e.time?'1 päev ja 2 tundi enne':'päev varem kell 9:00'}. Võid lisada ka kalendrisse: `:SITE?`Vajuta avanevas aknas „Lisa“. Kalender tuletab meelde ${e.time?'1 päev ja 2 tundi enne':'päev varem kell 9:00'}. Kui aken ei avanenud: `:'Lisa üritus kalendrisse, siis tuleb meeldetuletus: ')+`<a target="_blank" rel="noopener" href="${esc(gcal(e))}">Google’i kalender</a>`;
 function ics(e){const u=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),z=s=>s.replaceAll('-',''),t=s=>String(s||'').replace(/([\\;,])/g,'\\$1').replace(/\n/g,' '),at=(s,c)=>{const d=D(s),[H,m]=c.split(':');d.setHours(+H,+m);return d};
  const s=e.time?at(e.date,e.time):0,n=e.time?(e.timeEnd?at(end(e),e.timeEnd):new Date((e.end?at(e.end,e.time):s).getTime()+36e5)):0,al=x=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(e.title),'TRIGGER:'+x,'END:VALARM'];
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//kameedia.eu//kalender//ET','BEGIN:VEVENT','UID:'+e.id+'@kameedia.eu','DTSTAMP:'+u(new Date()),...(e.time?['DTSTART:'+u(s),'DTEND:'+u(n)]:['DTSTART;VALUE=DATE:'+z(e.date),'DTEND;VALUE=DATE:'+z(iso(add(D(end(e)),1)))]),'SUMMARY:'+t(e.title),'LOCATION:'+t(loc(e)),'DESCRIPTION:'+t(e.url||''),...(e.time?[...al('-P1D'),...al('-PT2H')]:al('-PT15H')),'END:VEVENT','END:VCALENDAR',''].join('\r\n')}
@@ -206,7 +226,7 @@ $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg')
 document.addEventListener('error',e=>{if(e.target.matches?.('.th img'))e.target.remove()},true);
 $('vids').onclick=e=>{const b=e.target.closest('[data-v]');if(b)play(DT.videos[b.dataset.v])};
 $('list').addEventListener('change',ev=>{const c=ev.target.closest('[data-r]');if(!c)return;const id=c.dataset.r,e=A.find(x=>x.id===id);if(!e)return;c.checked?RM.add(id):RM.delete(id);try{localStorage.setItem(RK,JSON.stringify([...RM]))}catch{}
- if(!RM.size)f.mine=false;draw();const n=document.querySelector(`[data-r="${CSS.escape(id)}"]`);if(n){n.closest('details').open=true;n.focus({preventScroll:true})}if(c.checked&&SITE)remind(e)});
+ if(!RM.size)f.mine=false;draw();const n=document.querySelector(`[data-r="${CSS.escape(id)}"]`);if(n){n.closest('details').open=true;n.focus({preventScroll:true})}if(TV.on)tvsync();else if(c.checked&&SITE)remind(e)});
 $('list').addEventListener('click',e=>{const a=e.target.closest('a[data-pl]');if(a&&EMB){const v=A.find(x=>x.id===a.dataset.pl);if(v&&player({url:v.video,wide:v.videoWide})){e.preventDefault();play({title:v.title,url:v.video,wide:v.videoWide})}}});
 const tile=(u,i,t,s)=>`<a class="r" style="--p:${i[1]}" target="_blank" rel="noopener" href="${safe(u)}"><i class="em t">${i[0]}</i><span><b>${esc(t)}</b><small>${s}</small></span></a>`;
 function vids(){const V=DT.videos||[];$('vt').innerHTML=['',...new Set(V.map(v=>v.topic))].map(t=>`<button class="chip" ${t&&VT[t]?`style="--p:${VT[t][1]}"`:''} data-t="${esc(t)}" aria-pressed="${vt===t}">${t&&VT[t]?`<i class="em">${VT[t][0]}</i>`:''}${esc(t||'Kõik')}</button>`).join('');
@@ -216,6 +236,30 @@ function rest(){vids();$('orgl').innerHTML=(DT.orgs||[]).map(o=>`<option value="
  const lk=(u,t)=>safe(u)?`<a class="btn" target="_blank" rel="noopener" href="${safe(u)}">${t}</a>`:'';
  $('orgs').innerHTML=grp(DT.orgs||[],'group',o=>`<div class="o"><b>${esc(o.name)}</b><div class="btns" style="margin:0">${lk(o.url,/facebook\.com/.test(o.url||'')?'Facebook':'Koduleht')}${lk(o.cal,'Spordikalender')}${lk(o.ig,'Instagram')}${lk(o.fb,'Facebook')}${o.url?'':'<span class="sub">Kodulehte ei leitud</span>'}</div></div>`);
  const c=D(DT.checked);$('chk').textContent='Info kontrollitud '+c.getDate()+'.'+pad(c.getMonth()+1)+'.'+c.getFullYear()+((D(today)-c)/864e5>2?'. Vaata aeg üle ühingu lehelt.':'')}
+// Teavitused (töötavad ainult kameedia.eu lehel)
+const PA='https://viipekeelsed-teavitused.kalvik.workers.dev/',PK='BCGibY5uz-m1sKEs7IhfdjZiumxC7h0pEUr3ZajZCRge22iX0NJ_ggm6RZqo6UPi-rPOm8VnwnrnVJHGjqHOHBo',PSW=SITE&&'serviceWorker'in navigator,POK=PSW&&'PushManager'in window&&'Notification'in window;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),INST=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let BIP=null;
+const tvkeep=()=>{try{localStorage.setItem('viipe-teated',JSON.stringify(TV))}catch{}$('tvn').textContent=TV.on?'Teated on sees':'Teavitused'};
+if(PSW)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;$('tv-i').hidden=false});addEventListener('appinstalled',()=>{BIP=null;$('tv-i').hidden=true});
+$('tv-i').onclick=async()=>{if(BIP){BIP.prompt();await BIP.userChoice;BIP=null;$('tv-i').hidden=true}};
+$('tv-c').insertAdjacentHTML('beforeend',Object.keys(C).map(k=>`<label class="rem" style="--p:${C[k][1]}"><input type="checkbox" value="${k}" ${TV.cats.includes(k)?'checked':''}>${C[k][0]}</label>`).join(''));
+const tvmsg=(t,ok)=>{$('tv-m').textContent=ok?'':t;$('tv-m').hidden=ok||!t;$('tv-ok').textContent=ok?t:'';$('tv-ok').hidden=!ok};
+function tv(){const wait=IOS&&!INST(),no=POK&&Notification.permission==='denied',main=SITE&&POK&&!wait&&!no;$('tv-mujal').hidden=SITE;$('tv-ios').hidden=!SITE||!wait;$('tv-main').style.display=main?'grid':'none';$('tv-main').hidden=!main;
+ $('tv-ei').hidden=!SITE||wait||main;$('tv-ei').textContent=no?'Teavitused on sinu telefonis või brauseris keelatud. Ava seaded, otsi üles see leht või äpp ja luba teavitused. Siis ava leht uuesti.':IOS?'Teavitused töötavad iPhone’is alates versioonist iOS 16.4. Uuenda telefoni tarkvara.':'See brauser ei toeta teavitusi. Ava leht Chrome’is, Edge’is või Firefoxis. Kui avasid lehe Facebookist või Instagramist, ava see päris brauseris.';
+ $('tv-on').hidden=$('tv-p').hidden=$('tv-x').hidden=!TV.on;$('tv-b').hidden=TV.on}
+const tvsub=async()=>{const g=await navigator.serviceWorker.ready;return await g.pushManager.getSubscription()||g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(PK.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))})};
+const tvpost=async(p,b)=>{const x=await fetch(PA+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(20000)});if(!x.ok)throw new Error('HTTP '+x.status)};
+async function tvsync(proov){const b=(await tvsub()).toJSON();await tvpost('telli',{sub:{endpoint:b.endpoint,keys:b.keys},cats:TV.cats,marks:[...RM].filter(id=>{const e=A.find(x=>x.id===id);return!A.length||(e&&!over(e))}),proov:!!proov});TV.t=Date.now();tvkeep()}
+async function tvload(){tvkeep();if(!TV.on)return;if(!POK||Notification.permission!=='granted'){TV.on=false;tvkeep();return}if(Date.now()-(TV.t||0)>864e5)try{await tvsync()}catch{}}
+$('tv-b').onclick=async()=>{const b=$('tv-b');tvmsg('');b.disabled=true;b.textContent='Oota …';
+ try{if(await Notification.requestPermission()!=='granted'){tv();tvmsg('Teavitusi ei lubatud. Vajuta uuesti ja vali „Luba“ (Allow).')}else{await tvsync(true);TV.on=true;tvkeep();tv();draw();tvmsg('Saatsime sulle proovi teate.',1)}}catch{tvmsg('Ei õnnestunud. Kontrolli internetti ja proovi uuesti.')}
+ b.disabled=false;b.textContent='Lülita teavitused sisse'};
+$('tv-p').onclick=async()=>{try{await tvsync(true);tvmsg('Proovi teade on saadetud.',1)}catch{tvmsg('Teadet ei saanud saata. Proovi hiljem uuesti.')}};
+$('tv-x').onclick=async()=>{try{const g=await navigator.serviceWorker.ready,u=await g.pushManager.getSubscription();if(u){await tvpost('loobu',{sub:{endpoint:u.endpoint}});await u.unsubscribe()}TV.on=false;tvkeep();tv();draw();tvmsg('Teavitused on väljas.',1)}catch{tvmsg('Ei õnnestunud. Kontrolli internetti ja proovi uuesti.')}};
+let tvw;$('tv-c').onchange=()=>{TV.cats=[...$('tv-c').querySelectorAll(':checked')].map(x=>x.value);tvkeep();if(TV.on){clearTimeout(tvw);tvw=setTimeout(()=>tvsync().then(()=>tvmsg('Salvestatud.',1)).catch(()=>tvmsg('Valikut ei saanud salvestada. Proovi uuesti.')),700)}};
+// Teatest avatud üritus: #u=<id>
+function evlink(){const m=location.hash.match(/^#u=([\w-]+)$/),e=m&&A.find(x=>x.id===m[1]);if(!e)return;Object.assign(f,{mine:false,cat:'',city:'',day:'',kuu:false,past:over(e)});$('city').value='';draw();const n=document.querySelector(`[data-ev="${CSS.escape(e.id)}"]`);if(n){n.open=true;n.scrollIntoView({block:'center'})}}
 const FM=$('fm'),API='https://viipekeelsed-uritused.kalvik.workers.dev/';let PILT='';
 const cur=()=>FM.elements.m.value;
 function mode(m){FM.elements.m.value=m;document.querySelectorAll('#fm [data-m]').forEach(n=>n.hidden=!n.dataset.m.split(' ').includes(m));FM.querySelectorAll('.bad').forEach(n=>n.classList.remove('bad'));$('msg').hidden=true;$('lh').textContent=m==='muuda'?'Paranda või eemalda':'Lisa üritus';$('ok').hidden=true;FM.hidden=!SITE;$('ainult').hidden=SITE;era()}
@@ -247,8 +291,8 @@ FM.addEventListener('submit',async e=>{e.preventDefault();say('');const m=cur(),
  if(er==='fields'){bad(ff);say('Kontrolli punasega märgitud kohti.');return}
  say(er==='rate'?'Liiga palju saatmisi korraga. Oota 1 minut ja proovi uuesti.':er==='net'?'Info ei läinud teele. Kontrolli internetti ja vajuta uuesti „Saada“. Sinu tekst on alles.':'Info ei läinud teele. Proovi hiljem uuesti. Sinu tekst on alles.')});
 mode('pilt');
-function tab(){const h=location.hash.slice(1).replace('lisa-muuda','lisa'),k=['kalender','videod','oppematerjal','uhingud','abi','lisa'].includes(h)?h:'kalender';if(k==='lisa')mode(location.hash==='#lisa-muuda'?'muuda':cur()==='muuda'?'pilt':cur());
- for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+k;for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
+function tab(){const h=location.hash.slice(1).replace('lisa-muuda','lisa'),k=['kalender','videod','oppematerjal','uhingud','abi','lisa','teavitused'].includes(h)?h:'kalender';if(k==='lisa')mode(location.hash==='#lisa-muuda'?'muuda':cur()==='muuda'?'pilt':cur());
+ for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+k;for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);if(k==='teavitused')tv();evlink()}
 addEventListener('hashchange',tab);tab();
 const mv=n=>{const d=new Date(ym[0],ym[1]+n,1);ym=[d.getFullYear(),d.getMonth()];f.day='';draw()};$('prev').onclick=()=>mv(-1);$('fwd').onclick=()=>mv(1);
 $('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.d;f.day=f.day===k?'':k;draw();document.querySelector(`[data-d="${k}"]`).focus({preventScroll:true});if(f.day&&f.kuu)$('ttl').scrollIntoView({block:'nearest'})};
@@ -260,6 +304,6 @@ for(const s of document.querySelectorAll('.slide')){let x=null,l=0;
  addEventListener('pointermove',e=>{if(x===null)return;const d=e.clientX-x;if(Math.abs(d)>5)s.classList.add('drag');if(s.classList.contains('drag'))s.scrollLeft=l-d});
  addEventListener('pointerup',()=>{x=null;setTimeout(()=>s.classList.remove('drag'),0)});
  s.addEventListener('click',e=>{if(s.classList.contains('drag')){e.stopPropagation();e.preventDefault()}},true)}
-fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{build(d);$('city').innerHTML='<option value="">Kõik linnad</option>'+[...new Set(A.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'et')).map(c=>`<option>${esc(c)}</option>`).join('');draw();rest()}).catch(()=>{$('list').innerHTML='<p class="empty">Üritusi ei saanud laadida. Ava leht uuesti.</p>'});
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{build(d);tvload();$('city').innerHTML='<option value="">Kõik linnad</option>'+[...new Set(A.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'et')).map(c=>`<option>${esc(c)}</option>`).join('');draw();rest();evlink()}).catch(()=>{$('list').innerHTML='<p class="empty">Üritusi ei saanud laadida. Ava leht uuesti.</p>'});
 }
 </script></body></html>
