@@ -4,7 +4,7 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data.json(); } catch {}
-  e.waitUntil(self.registration.showNotification(d.t || 'Viipekeelsed üritused', { body: d.b || '', icon: 'icon/192.png', badge: 'icon/badge.png', tag: d.g || 'uus', renotify: true, lang: 'et', vibrate: [300, 150, 300, 150, 300], data: { u: d.u || '#kalender' } }));
+  e.waitUntil(self.registration.showNotification(d.t || 'Eesti viipekeelsed üritused', { body: d.b || '', icon: 'icon/192.png', badge: 'icon/badge.png', tag: d.g || 'uus', renotify: true, lang: 'et', vibrate: [300, 150, 300, 150, 300], data: { u: d.u || '#kalender' } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
