@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Kalender sinu kodulehele</title><link rel="icon" href="icon/192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--acc:#285a8c;--ink:#1f2730;--soft:#59636e;--line:#dde1e6}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}body{margin:0;background:#eef1f4;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:1080px;margin:auto;padding:28px 16px 56px;display:grid;gap:20px}h1,h2,p{margin:0}h1{font-size:30px;line-height:1.2;text-wrap:balance}h2{font-size:21px;line-height:1.3}
+.lead{max-width:640px;color:var(--soft)}button,select{font:inherit;color:inherit}
+.vali{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:end}label{display:grid;gap:6px;font-weight:600}select{min-height:48px;padding:8px 12px;border:1px solid #8a95a1;border-radius:10px;background:#fff;width:100%}
+.tb{display:flex;gap:4px;background:#dde2e8;border-radius:12px;padding:4px}.tb button{flex:1;min-height:48px;border:0;border-radius:9px;background:none;cursor:pointer;line-height:1.25}.tb [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px #0002}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.k{background:#fff;border-radius:16px;padding:18px;display:grid;gap:12px}.k p{max-width:680px}
+.kood{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}code{display:block;background:#f3f5f7;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.btn{min-height:48px;padding:8px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{font-weight:400;color:var(--soft);width:110px}
+.aken{background:#fff;border:1px solid #c8cfd7;border-radius:14px;overflow:hidden}.riba{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#e3e7ec}.riba i{flex:none;width:44px;height:12px;background:radial-gradient(circle at 6px 6px,#a9b2bc 5px,#0000 5.5px) 0 0/16px 12px}.riba span{flex:1;background:#fff;border-radius:8px;padding:5px 12px;font-size:15px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kodu{padding:20px 22px 24px}.pea{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}.pea b{font-weight:600}.hall{height:14px;border-radius:7px;background:#e6e9ed}.pea .hall{width:70px}.pea b+.hall{margin-left:auto}
+#sisu>iframe{display:block;width:100%;height:760px;border:0}.sm{font-size:15px;color:var(--soft)}
+@media(max-width:640px){.vali,.kood{grid-template-columns:minmax(0,1fr)}.kodu{padding:16px 14px}.pea .hall:not(b+.hall){display:none}h1{font-size:26px}}
+</style></head><body><div class="w">
+<div style="display:grid;gap:8px"><h1>Kalender sinu ühingu kodulehele</h1><p class="lead">Üritus lisatakse üks kord. See ilmub korraga kõigil lehtedel, kus kalender on.</p></div>
+<div class="vali"><label>Ühing<select id="o"></select></label><div class="tb" role="group" aria-label="Viis"><button id="t1" aria-pressed="true">1. Kodulehe sees</button><button id="t2" aria-pressed="false">2. Oma aadress</button></div></div>
+<div class="k" id="k1"><h2>Mida ühing teeb: paneb lehele ühe rea</h2><p>Lisa see rida oma kodulehele, kohta, kus kalender peab olema.</p><div class="kood"><code id="c1"></code><button class="btn" data-c="c1">Kopeeri</button></div><details><summary class="sm" style="cursor:pointer;min-height:32px">Kui kodulehe süsteem ei luba seda rida</summary><div class="kood" style="margin-top:8px"><code id="c2"></code><button class="btn" data-c="c2">Kopeeri</button></div></details></div>
+<div class="k" id="k2" hidden><h2>Mida ühing teeb: lisab ühe DNS-kirje</h2><p>Seda teeb inimene, kes haldab ühingu domeeni. Domeen jääb ühingule ja kirje saab igal ajal kustutada.</p><table><tr><th>Tüüp</th><td>CNAME</td></tr><tr><th>Nimi</th><td>kalender</td></tr><tr><th>Väärtus</th><td><b id="cn" style="font-weight:600">viipekalender.pages.dev</b></td></tr></table><p class="sm">Ütle enne Kert Kalvikule. Ta lisab aadressi ka serverisse, muidu see ei avane.</p></div>
+<div style="display:grid;gap:10px"><p class="sm">Näidis. See ei ole ühingu päris koduleht ja ühing ei ole seda veel tellinud. Kalender on päris.</p>
+<div class="aken"><div class="riba"><i></i><span id="a"></span></div><div id="sisu"></div></div></div>
+</div><script>
+const $=i=>document.getElementById(i),B=new URL('./',location.href).href,P='https://kameedia.eu/kalender/';let O=[],oma=false;
+const id=o=>o.abbr.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''),dom=o=>{try{const h=new URL(o.url).hostname.replace(/^(www|dev)\./,'');return/facebook\.com$/.test(h)?'':h}catch{return''}};
+function joonista(){const o=O.find(x=>id(x)===$('o').value)||O[0],d=dom(o);$('t1').setAttribute('aria-pressed',!oma);$('t2').setAttribute('aria-pressed',oma);$('k1').hidden=oma;$('k2').hidden=!oma;
+ $('c1').textContent=`<script src="${P}embed.js" data-yhing="${id(o)}" async><\/script>`;$('c2').textContent=`<iframe src="${P}?embed=1&yhing=${id(o)}" title="Ürituste kalender" style="width:100%;height:900px;border:0"></iframe>`;
+ $('a').textContent=oma?'kalender.'+d:d;const s=$('sisu');s.replaceChildren();
+ if(oma){const f=document.createElement('iframe');f.src=B+'?yhing='+id(o);f.title='Näidis: oma aadress';s.append(f)}
+ else{const k=document.createElement('div');k.className='kodu';k.innerHTML='<div class="pea"><b></b><div class="hall"></div><div class="hall"></div><div class="hall"></div></div><h2 style="margin-bottom:12px">Üritused</h2>';k.querySelector('b').textContent=o.name;const c=document.createElement('script');c.src=B+'embed.js';c.dataset.yhing=id(o);k.append(c);s.append(k)}
+ history.replaceState(null,'','#'+id(o)+(oma?'-aadress':''))}
+$('o').onchange=joonista;$('t1').onclick=()=>{oma=false;joonista()};$('t2').onclick=()=>{oma=true;joonista()};
+document.onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Kopeeritud ✓'}catch{getSelection().selectAllChildren($(b.dataset.c));b.textContent='Vajuta Cmd+C'}setTimeout(()=>b.textContent='Kopeeri',2500)};
+fetch('data.json').then(r=>r.json()).then(d=>{O=d.orgs.filter(o=>dom(o)&&!['Koolid','Kogukond'].includes(o.group));$('o').innerHTML=O.map(o=>`<option value="${id(o)}"></option>`).join('');[...$('o').options].forEach((x,i)=>x.textContent=O[i].name);
+ const h=location.hash.slice(1);oma=h.endsWith('-aadress');const v=h.replace('-aadress','');$('o').value=O.some(o=>id(o)===v)?v:'ekno';joonista()});
+</script></body></html>

@@ -49,6 +49,8 @@ body .chip[style]{border:3px solid var(--p)}.chip[aria-pressed=true]{border-colo
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding-block:4px 32px}
 .sw{display:none;background:#e6e9ed;border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}.sw button{flex:1;min-height:44px;border:0;border-radius:9px;background:none}.sw button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px #0002}
 @media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr);gap:0}.sw{display:flex}.lay:not(.kuu) .cal{display:none}.lay.kuu .cal{margin-bottom:16px}.side{order:-1}}
+.sw.yh{display:flex;margin:14px 0 0;max-width:520px}.sw.yh button{padding:6px 10px;line-height:1.25;color:var(--ink)}.top h1.br{display:flex;align-items:center;gap:12px;line-height:1.25;padding-block:6px}.br img{flex:none;width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fff}.br small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.emb,.emb body{background:#fff}.emb body{padding:0 0 4px;overflow:hidden}.emb .top,.emb .ai,.emb footer p:first-child{display:none!important}.emb .w{padding-inline:2px;max-width:none}.emb .lay{padding-bottom:8px}.emb .sq:hover{background:#eef1f4}.emb .slide{padding-left:4px}.emb dialog{margin-block:0 auto;border:1px solid var(--line)}.emb dialog iframe,.emb dialog video{max-height:560px}
 .cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .cal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.sq{width:44px;height:44px;border-radius:10px;border:0;background:none;display:grid;place-items:center}.sq:hover{background:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.grid span{text-align:center;color:var(--soft);font-size:15px}
@@ -70,7 +72,7 @@ input,select,textarea{color-scheme:light!important}.rem input{appearance:none;-w
 .ai{display:flex;gap:10px;align-items:flex-start;background:#fdf3cf;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 .ai .em{flex:none}.empty{background:var(--card);border-radius:14px;padding:24px;text-align:center}.empty .em{font-size:44px;display:block;margin-bottom:8px}
 </style>
-<div class="w"><div class="slide" id="cats" role="group" aria-label="Kategooriad"></div>
+<div class="w"><div class="sw yh" id="oma" role="group" aria-label="Kelle üritused" hidden><button id="om1" aria-pressed="false">Meie üritused</button><button id="om2" aria-pressed="true">Kõik üritused</button></div><div class="slide" id="cats" role="group" aria-label="Kategooriad"></div>
 <p class="ai"><i class="em">🤖</i><span>Info on kogunud AI. AI võib teha vigu. <b style="font-weight:600">Kontrolli kuupäev ja kellaaeg alati korraldaja lehelt.</b> <a href="#abi">Loe lähemalt</a></span></p>
 <div class="lay" id="lay"><div>
 <div class="hd"><h2 id="ttl">Tulevad üritused</h2><select id="city" aria-label="Linn"></select></div>
@@ -189,6 +191,19 @@ const M=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','
 W=['pühapäev','esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev'],LG={evk:'Viipekeeles',tolk:'Tõlk kohal',rv:'Rahvusvaheline viipekeel'},
 X={EKI:'Eesti Keele Instituut',EDCY:'Euroopa kurtide kristlikud noored','EKNK Toompea':'Toompea kogudus','EKNK Tartu':'Tartu Maranata kogudus'};
 const SITE=!/(claude|anthropic)/.test(location.hostname);
+// Ühingu versioon: ?yhing=ekno või aadress kalender.<ühingu domeen>. Raam teise lehe sees: ?embed=1 (vt embed.js)
+const QS=new URLSearchParams(location.search),EMBED=QS.has('embed'),MAIN=/^(www\.)?kameedia\.eu$/.test(location.hostname)&&!EMBED,HOME='https://kameedia.eu/kalender/';let ORG=null,oma=false,lastY=0;
+const lat=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''),host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
+function yhing(d){const q=lat(QS.get('yhing')),h=/^kalender\./.test(location.hostname)?location.hostname.slice(9):'';return(d.orgs||[]).find(o=>q?lat(o.abbr)===q:h&&(host(o.url)===h||host(o.url).endsWith('.'+h)))||null}
+const own=e=>!!ORG&&(e.org===ORG.abbr||e.org===ORG.name);
+if(EMBED){document.getElementById('tume').remove();document.documentElement.classList.add('emb');
+ // Nupuvärv ?varv=aa0000; hele värv tehakse tumedamaks, et valge tekst oleks loetav
+ const v=QS.get('varv')||'';if(/^[0-9a-f]{6}$/i.test(v)){let c=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16));const L=()=>{const[a,b,g]=c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*a+.7152*b+.0722*g};while(1.05/(L()+.05)<4.6)c=c.map(x=>Math.floor(x*.94));document.documentElement.style.setProperty('--acc','rgb('+c+')')}
+ addEventListener('pointerdown',e=>{lastY=e.clientY},true);
+ for(const a of document.querySelectorAll('a[href^="#"]')){a.href=HOME+a.getAttribute('href');a.target='_blank';a.rel='noopener'}
+ if(parent!==self)new ResizeObserver(()=>parent.postMessage({viipekalender:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)}
+function brand(){ORG=yhing(DT);if(!ORG)return;oma=EMBED&&A.some(e=>own(e)&&!over(e));$('oma').hidden=false;$('om1').textContent=ORG.name.length>26?'Meie üritused':ORG.name;$('om1').title=ORG.name;
+ if(EMBED)return;document.title='Viipekeelsed üritused – '+ORG.name;const h=document.querySelector('.top h1');h.classList.add('br');h.innerHTML=(/^img\/[\w.-]+$/.test(ORG.logo||'')?`<img src="${esc(ORG.logo)}" alt="" width="40" height="40">`:'')+`<span>Eesti viipekeelsed üritused<small>${esc(ORG.name)}</small></span>`}
 // Raam on näha ainult siis, kui liigutakse klahviga Tab (mitte Shift vms)
 addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);
 let DT={},A=[];const now=new Date(),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=iso(now),
@@ -221,9 +236,9 @@ const rtxt=e=>(TV.on?`Saadame sulle teate ${e.time?'1 päev ja 2 tundi enne':'p�
 function ics(e){const u=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),z=s=>s.replaceAll('-',''),t=s=>String(s||'').replace(/([\\;,])/g,'\\$1').replace(/\n/g,' '),at=(s,c)=>{const d=D(s),[H,m]=c.split(':');d.setHours(+H,+m);return d};
  const s=e.time?at(e.date,e.time):0,n=e.time?(e.timeEnd?at(end(e),e.timeEnd):new Date((e.end?at(e.end,e.time):s).getTime()+36e5)):0,al=x=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(e.title),'TRIGGER:'+x,'END:VALARM'];
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//kameedia.eu//kalender//ET','BEGIN:VEVENT','UID:'+e.id+'@kameedia.eu','DTSTAMP:'+u(new Date()),...(e.time?['DTSTART:'+u(s),'DTEND:'+u(n)]:['DTSTART;VALUE=DATE:'+z(e.date),'DTEND;VALUE=DATE:'+z(iso(add(D(end(e)),1)))]),'SUMMARY:'+t(e.title),'LOCATION:'+t(loc(e)),'DESCRIPTION:'+t(e.url||''),...(e.time?[...al('-P1D'),...al('-PT2H')]:al('-PT15H')),'END:VEVENT','END:VCALENDAR',''].join('\r\n')}
-async function remind(e){const p='ics/'+encodeURIComponent(e.id)+'.ics';try{if((await fetch(p,{method:'HEAD'})).ok){location.href=p;return}}catch{}
+async function remind(e){const p='ics/'+encodeURIComponent(e.id)+'.ics';try{if((await fetch(p,{method:'HEAD'})).ok){if(!EMBED||!open(p))location.href=p;return}}catch{}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(e)],{type:'text/calendar'}));a.download='uritus.ics';document.body.append(a);a.click();a.remove()}
-const match=e=>(!f.mine||RM.has(e.id))&&(!f.cat||e.cat===f.cat)&&(!f.city||e.city===f.city);
+const match=e=>(!oma||own(e))&&(!f.mine||RM.has(e.id))&&(!f.cat||e.cat===f.cat)&&(!f.city||e.city===f.city);
 function draw(){
  const has=new Set(A.map(e=>e.cat));$('cats').innerHTML=`<button class="chip" data-c="" aria-pressed="${!f.cat&&!f.mine}">Kõik</button>`+(RM.size?`<button class="chip" data-c="*" aria-pressed="${f.mine}"><i class="em">🔔</i>Minu</button>`:'')+Object.keys(C).filter(k=>has.has(k)).map(k=>`<button class="chip" style="--p:${C[k][1]}" data-c="${k}" aria-pressed="${f.cat===k}"><i class="em">${C[k][2]}</i>${C[k][0]}</button>`).join('');
  $('lay').classList.toggle('kuu',f.kuu);$('vl').setAttribute('aria-pressed',!f.kuu);$('vk').setAttribute('aria-pressed',f.kuu);
@@ -234,7 +249,7 @@ function draw(){
  const L=A.filter(match).filter(e=>f.day?e.date<=f.day&&end(e)>=f.day:f.kuu?e.date.slice(0,7)<=mk&&end(e).slice(0,7)>=mk:f.past===over(e));if(f.past&&!f.day&&!f.kuu)L.reverse();
  $('ttl').textContent=f.day?full(f.day):f.kuu?cap(M[m])+' '+y:f.past?'Möödunud üritused':'Tulevad üritused';
  let q='',o='';for(const e of L){const k=e.date.slice(0,7);if(!f.day&&!f.kuu&&k!==q){q=k;o+=`<h3 class="mh">${cap(M[+k.slice(5)-1])}${k.slice(0,4)===String(now.getFullYear())?'':' '+k.slice(0,4)}</h3>`}o+=card(e)}
- $('list').innerHTML=o||'<p class="empty"><i class="em">🔍</i>Siin ei ole üritusi.</p>';
+ $('list').innerHTML=o||(oma&&!f.past&&!f.day&&!f.kuu?'<div class="empty"><i class="em">📅</i><p style="margin-bottom:14px">Praegu ei ole siin uusi üritusi.</p><button class="btn y" data-koik>Vaata kõiki üritusi</button></div>':'<p class="empty"><i class="em">🔍</i>Siin ei ole üritusi.</p>');$('om1').setAttribute('aria-pressed',oma);$('om2').setAttribute('aria-pressed',!oma);
  $('past').textContent=f.day?'Näita kõiki päevi':f.past?'Tagasi tulevate ürituste juurde':'Vaata möödunud üritusi';$('past').hidden=f.kuu&&!f.day}
 const VT={Raha:['💰','#fff0a3'],Kogukond:['👥','#b8e0ff'],Viipekeel:['👐','#b9ebb8'],Usk:['⛪','#c3b1ee']},LK={'Sõnastik':['📖','#b8e0ff'],'Õpi ise':['✏️','#fff0a3'],'Lastele':['🧸','#ffc9e0'],'Kursus':['🎓','#b9ebb8']};
 // Claude'i sees on võõrad videoraamid keelatud, seal avaneb video uues aknas
@@ -248,8 +263,9 @@ function player(v){let m;const u=v.embed||v.url||'';
 const vcard=(v,i)=>{const p=EMB&&player(v),t=VT[v.topic]||['🎬','#dfe3e8'],s=(v.len?'▶ '+esc(v.len)+' · ':'')+esc(nm(v.org));
  const im0=/^img\//.test(v.img||'')?v.img:(p&&p.img)||v.img||'',im=/^(https:\/\/|img\/)/.test(im0)?im0:'',loc1=im0.startsWith('img/'),ig=EMB&&!p&&/instagram\.com/.test(v.url||''),inn=`<span class="th">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}<em class="em">${t[0]}</em>${ig?'<small>Avaneb Instagramis</small>':'<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></i>'}</span><span><b>${esc(v.title)}</b><small>${s}</small></span>`;
  return p?`<button class="vc" style="--p:${t[1]}" data-v="${i}">${inn}</button>`:(EMB||loc1)&&safe(v.url)?`<a class="vc" style="--p:${t[1]}" target="_blank" rel="noopener" href="${safe(v.url)}">${inn}</a>`:tile(v.url,t,v.title,s)};
-function play(v){const p=player(v);if(!p)return;$('dt').textContent=v.title;$('da').href=/^https?:/.test(v.url)?v.url:'#';$('dlg').className=p.ig?'ig':'';if(p.file){const m=document.createElement('video');m.src=p.file;m.controls=m.autoplay=m.playsInline=true;$('df').replaceChildren(m);$('dlg').showModal();return}
- const f=document.createElement('iframe');f.src=p.src;f.title=v.title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('df').replaceChildren(f);$('dlg').showModal()}
+function play(v){const p=player(v);if(!p)return;$('dt').textContent=v.title;$('da').href=/^https?:/.test(v.url)?v.url:'#';$('dlg').className=p.ig?'ig':'';if(p.file){const m=document.createElement('video');m.src=p.file;m.controls=m.autoplay=m.playsInline=true;$('df').replaceChildren(m);ava();return}
+ const f=document.createElement('iframe');f.src=p.src;f.title=v.title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('df').replaceChildren(f);ava()}
+function ava(){const g=$('dlg');g.showModal();if(EMBED)g.style.top=Math.max(8,Math.min(lastY-g.offsetHeight/2,innerHeight-g.offsetHeight-8))+'px'}
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').addEventListener('close',()=>{if(!$('dlg').open)$('df').replaceChildren()});
 document.addEventListener('error',e=>{if(e.target.matches?.('.th img'))e.target.remove()},true);
 $('vids').onclick=e=>{const b=e.target.closest('[data-v]');if(b)play(DT.videos[b.dataset.v])};
@@ -267,9 +283,9 @@ const ik=(u,n,o)=>safe(u)?`<a class="ik" style="color:${IK[n][0]}" target="_blan
 function rest(){vids();$('orgl').innerHTML=(DT.orgs||[]).map(o=>`<option value="${esc(o.name)}">`).join('');$('learn').innerHTML=grp(DT.learn||[],'kind',l=>tile(l.url,LK[l.kind]||['📘','#dfe3e8'],l.title,esc(l.desc||nm(l.org))));
  const lk=(u,t)=>safe(u)?`<a class="btn" target="_blank" rel="noopener" href="${safe(u)}">${t}</a>`:'';
  $('orgs').innerHTML=grp(DT.orgs||[],'group',o=>`<div class="o"><div class="oh">${/^img\/[\w.-]+$/.test(o.logo||'')?`<img src="${esc(o.logo)}" alt="" width="64" height="64" loading="lazy">`:'<i class="em">👥</i>'}<b>${esc(o.name)}</b></div><div class="iks">${ik(o.url,/facebook\.com/.test(o.url||'')?'Facebook':'Koduleht',o.name)}${ik(o.cal,'Spordikalender',o.name)}${ik(o.ig,'Instagram',o.name)}${ik(o.fb,'Facebook',o.name)}${o.url?'':'<span class="sub">Kodulehte ei leitud</span>'}</div></div>`);
- const c=D(DT.checked);$('chk').textContent='Info kontrollitud '+c.getDate()+'.'+pad(c.getMonth()+1)+'.'+c.getFullYear()+((D(today)-c)/864e5>7?'. Vaata aeg üle ühingu lehelt.':'')}
+ const c=D(DT.checked);$('chk').innerHTML=(EMBED?`🤖 Info on kogunud AI ja see võib eksida. Kontrolli aeg korraldaja lehelt. <a href="${HOME}" target="_blank" rel="noopener">kameedia.eu/kalender</a><br>`:'')+'Info kontrollitud '+c.getDate()+'.'+pad(c.getMonth()+1)+'.'+c.getFullYear()+((D(today)-c)/864e5>7?'. Vaata aeg üle ühingu lehelt.':'')}
 // Teavitused (töötavad ainult kameedia.eu lehel)
-const PA='https://viipekeelsed-teavitused.kalvik.workers.dev/',PK='BCGibY5uz-m1sKEs7IhfdjZiumxC7h0pEUr3ZajZCRge22iX0NJ_ggm6RZqo6UPi-rPOm8VnwnrnVJHGjqHOHBo',PSW=SITE&&'serviceWorker'in navigator,POK=PSW&&'PushManager'in window&&'Notification'in window;
+const PA='https://viipekeelsed-teavitused.kalvik.workers.dev/',PK='BCGibY5uz-m1sKEs7IhfdjZiumxC7h0pEUr3ZajZCRge22iX0NJ_ggm6RZqo6UPi-rPOm8VnwnrnVJHGjqHOHBo',PSW=MAIN&&'serviceWorker'in navigator,POK=PSW&&'PushManager'in window&&'Notification'in window;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),INST=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let BIP=null;
 const tvkeep=()=>{try{localStorage.setItem('viipe-teated',JSON.stringify(TV))}catch{}$('tvn').textContent=TV.on?'Teated on sees':'Teavitused'};
 if(PSW)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -277,8 +293,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;$('tv-i').hi
 $('tv-i').onclick=async()=>{if(BIP){BIP.prompt();await BIP.userChoice;BIP=null;$('tv-i').hidden=true}};
 $('tv-c').insertAdjacentHTML('beforeend',Object.keys(C).map(k=>`<label class="rem" style="--p:${C[k][1]}"><input type="checkbox" value="${k}" ${TV.cats.includes(k)?'checked':''}>${C[k][0]}</label>`).join(''));
 const tvmsg=(t,ok)=>{$('tv-m').textContent=ok?'':t;$('tv-m').hidden=ok||!t;$('tv-ok').textContent=ok?t:'';$('tv-ok').hidden=!ok};
-function tv(){const wait=IOS&&!INST(),no=POK&&Notification.permission==='denied',main=SITE&&POK&&!wait&&!no;$('tv-mujal').hidden=SITE;$('tv-ios').hidden=!SITE||!wait;$('tv-main').style.display=main?'grid':'none';$('tv-main').hidden=!main;
- $('tv-ei').hidden=!SITE||wait||main;$('tv-ei').textContent=no?'Teavitused on sinu telefonis või brauseris keelatud. Ava seaded, otsi üles see leht või äpp ja luba teavitused. Siis ava leht uuesti.':IOS?'Teavitused töötavad iPhone’is alates versioonist iOS 16.4. Uuenda telefoni tarkvara.':'See brauser ei toeta teavitusi. Ava leht Chrome’is, Edge’is või Firefoxis. Kui avasid lehe Facebookist või Instagramist, ava see päris brauseris.';
+function tv(){const wait=IOS&&!INST(),no=POK&&Notification.permission==='denied',main=MAIN&&POK&&!wait&&!no;$('tv-mujal').hidden=MAIN;$('tv-ios').hidden=!MAIN||!wait;$('tv-main').style.display=main?'grid':'none';$('tv-main').hidden=!main;
+ $('tv-ei').hidden=!MAIN||wait||main;$('tv-ei').textContent=no?'Teavitused on sinu telefonis või brauseris keelatud. Ava seaded, otsi üles see leht või äpp ja luba teavitused. Siis ava leht uuesti.':IOS?'Teavitused töötavad iPhone’is alates versioonist iOS 16.4. Uuenda telefoni tarkvara.':'See brauser ei toeta teavitusi. Ava leht Chrome’is, Edge’is või Firefoxis. Kui avasid lehe Facebookist või Instagramist, ava see päris brauseris.';
  $('tv-on').hidden=$('tv-p').hidden=$('tv-x').hidden=!TV.on;$('tv-b').hidden=TV.on}
 const tvsub=async()=>{const g=await navigator.serviceWorker.ready;return await g.pushManager.getSubscription()||g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(PK.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))})};
 const tvpost=async(p,b)=>{const x=await fetch(PA+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(20000)});if(!x.ok)throw new Error('HTTP '+x.status)};
@@ -292,7 +308,7 @@ $('tv-x').onclick=async()=>{try{const g=await navigator.serviceWorker.ready,u=aw
 let tvw;$('tv-c').onchange=()=>{TV.cats=[...$('tv-c').querySelectorAll(':checked')].map(x=>x.value);tvkeep();if(TV.on){clearTimeout(tvw);tvw=setTimeout(()=>tvsync().then(()=>tvmsg('Salvestatud.',1)).catch(()=>tvmsg('Valikut ei saanud salvestada. Proovi uuesti.')),700)}};
 // Teatest avatud üritus: #u=<id>
 const PHONE=IOS||/Android/.test(navigator.userAgent);
-function avn(){let v=0;try{v=localStorage.getItem('viipe-ava')}catch{}$('avl').hidden=!SITE||!PHONE||INST()||!!v}
+function avn(){let v=0;try{v=localStorage.getItem('viipe-ava')}catch{}$('avl').hidden=!MAIN||!PHONE||INST()||!!v}
 function avk(){$('av-ok').hidden=!INST();$('av-i').hidden=!BIP;if(!IOS&&PHONE)$('av-ios').before($('av-and'));try{localStorage.setItem('viipe-ava','1')}catch{}}
 $('av-i').onclick=async()=>{if(BIP){BIP.prompt();await BIP.userChoice;BIP=null;$('av-i').hidden=$('tv-i').hidden=true}};
 function evlink(){const m=location.hash.match(/^#u=([\w-]+)$/),e=m&&A.find(x=>x.id===m[1]);if(!e)return;Object.assign(f,{mine:false,cat:'',city:'',day:'',kuu:false,past:over(e)});$('city').value='';draw();const n=document.querySelector(`[data-ev="${CSS.escape(e.id)}"]`);if(n){n.open=true;n.scrollIntoView({block:'center'})}}
@@ -346,13 +362,13 @@ addEventListener('hashchange',tab);tab();
 const mv=n=>{const d=new Date(ym[0],ym[1]+n,1);ym=[d.getFullYear(),d.getMonth()];f.day='';draw()};$('prev').onclick=()=>mv(-1);$('fwd').onclick=()=>mv(1);
 $('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.d;f.day=f.day===k?'':k;draw();document.querySelector(`[data-d="${k}"]`).focus({preventScroll:true});if(f.day&&f.kuu)$('ttl').scrollIntoView({block:'nearest'})};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){f.mine=b.dataset.c==='*';f.cat=f.mine?'':b.dataset.c;f.day='';draw()}};$('vt').onclick=e=>{const b=e.target.closest('[data-t]');if(b){vt=b.dataset.t;vids()}};
-$('city').onchange=e=>{f.city=e.target.value;f.day='';draw()};$('vl').onclick=()=>{f.kuu=false;f.day='';draw()};$('vk').onclick=()=>{f.kuu=true;f.past=false;f.day='';draw()};
+$('city').onchange=e=>{f.city=e.target.value;f.day='';draw()};const omaks=x=>{oma=x;f.day='';draw()};$('om1').onclick=()=>omaks(true);$('om2').onclick=()=>omaks(false);$('list').addEventListener('click',e=>{if(e.target.closest('[data-koik]'))omaks(false)});$('vl').onclick=()=>{f.kuu=false;f.day='';draw()};$('vk').onclick=()=>{f.kuu=true;f.past=false;f.day='';draw()};
 $('past').onclick=()=>{if(f.day)f.day='';else{f.past=!f.past;scrollTo(0,0)}draw()};
 for(const s of document.querySelectorAll('.slide')){let x=null,l=0;
  s.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){x=e.clientX;l=s.scrollLeft}});
  addEventListener('pointermove',e=>{if(x===null)return;const d=e.clientX-x;if(Math.abs(d)>5)s.classList.add('drag');if(s.classList.contains('drag'))s.scrollLeft=l-d});
  addEventListener('pointerup',()=>{x=null;setTimeout(()=>s.classList.remove('drag'),0)});
  s.addEventListener('click',e=>{if(s.classList.contains('drag')){e.stopPropagation();e.preventDefault()}},true)}
-fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{build(d);tvload();$('city').innerHTML='<option value="">Kõik linnad</option>'+[...new Set(A.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'et')).map(c=>`<option>${esc(c)}</option>`).join('');draw();rest();evlink()}).catch(()=>{$('list').innerHTML='<p class="empty">Üritusi ei saanud laadida. Ava leht uuesti.</p>'});
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{build(d);brand();tvload();$('city').innerHTML='<option value="">Kõik linnad</option>'+[...new Set(A.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'et')).map(c=>`<option>${esc(c)}</option>`).join('');draw();rest();evlink()}).catch(()=>{$('list').innerHTML='<p class="empty">Üritusi ei saanud laadida. Ava leht uuesti.</p>'});
 }
 </script></body></html>
