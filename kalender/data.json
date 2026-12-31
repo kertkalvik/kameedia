@@ -130,6 +130,7 @@
 {"group": "Spordiseltsid", "abbr": "TALKUR", "logo": "img/logo-talkur.png", "name": "Tallinna Kurtide Spordiselts", "url": "https://talkur.ee"},
 {"group": "Spordiseltsid", "abbr": "KAAR", "logo": "img/logo-kaar.png", "name": "Tartu Kurtide Spordiselts", "url": "https://kaaresport.ee"},
 {"group": "Spordiseltsid", "abbr": "EERO", "name": "Pärnu Kurtide Spordiselts"},
+{"group": "Koolid", "abbr": "Heleni kool", "logo": "img/logo-helen.png", "name": "Tallinna Heleni Kool", "url": "https://helen.edu.ee/", "fb": "https://www.facebook.com/helen.edu.ee/"},
 {"group": "Kogukond", "abbr": "Grupp", "name": "Eesti kurtide kogukonna infovahetus (privaatne)", "url": "https://www.facebook.com/groups/318269474979594"}
 ]
 }
