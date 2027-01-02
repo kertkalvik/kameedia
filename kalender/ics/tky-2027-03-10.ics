@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kameedia.eu//kalender//ET
+BEGIN:VEVENT
+UID:tky-2027-03-10@kameedia.eu
+DTSTAMP:20270102T082003Z
+DTSTART:20270310T140000Z
+DTEND:20270310T150000Z
+SUMMARY:Kokkusaamine: viipekeele päeva 20. juubel ja naistepäev
+LOCATION:Suur-Kaar 56/1\, Tartu
+DESCRIPTION:https://tarky.ee/?kuu=2027-03#kalender
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kokkusaamine: viipekeele päeva 20. juubel ja naistepäev
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kokkusaamine: viipekeele päeva 20. juubel ja naistepäev
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
